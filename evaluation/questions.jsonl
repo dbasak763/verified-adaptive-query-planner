@@ -1,0 +1,7 @@
+{"question":"What is the average signal quality by region?","expected_strategy":"sql"}
+{"question":"Which devices are connected to tower-7?","expected_strategy":"graph"}
+{"question":"Find the runbook for signal degradation","expected_strategy":"vector"}
+{"question":"Find the exact error code RAN-204","expected_strategy":"full_text"}
+{"question":"Which inventory devices use model XR5?","expected_strategy":"hierarchical"}
+{"question":"What does a query planner do?","expected_strategy":"direct"}
+

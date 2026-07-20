@@ -1,0 +1,33 @@
+from __future__ import annotations
+
+import json
+from pathlib import Path
+from statistics import mean
+
+from vaqp.catalog import Catalog
+from vaqp.demo import initialize
+from vaqp.engine import QueryEngine
+
+
+root = Path(__file__).resolve().parents[1]
+data_dir = root / "examples"
+initialize(data_dir)
+engine = QueryEngine(Catalog.demo(data_dir))
+cases = [json.loads(line) for line in (root / "evaluation" / "questions.jsonl").read_text().splitlines() if line]
+records = []
+for case in cases:
+    response = engine.query(case["question"])
+    actual = response.plan.steps[0].strategy.value
+    records.append({
+        **case, "actual_strategy": actual, "route_correct": actual == case["expected_strategy"],
+        "verified": response.verification.passed, "latency_ms": round(response.total_latency_ms, 3),
+    })
+summary = {
+    "cases": len(records),
+    "routing_accuracy": sum(record["route_correct"] for record in records) / len(records),
+    "verification_pass_rate": sum(record["verified"] for record in records) / len(records),
+    "mean_latency_ms": round(mean(record["latency_ms"] for record in records), 3),
+    "records": records,
+}
+print(json.dumps(summary, indent=2))
+

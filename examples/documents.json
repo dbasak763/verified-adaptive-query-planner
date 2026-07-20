@@ -1,0 +1,18 @@
+[
+  {
+    "id": "runbook-signal-01",
+    "title": "Regional signal degradation",
+    "body": "When signal quality degrades across one region, compare affected devices by serving tower and inspect recent tower configuration changes. Roll back the latest radio profile when the degradation begins immediately after deployment."
+  },
+  {
+    "id": "incident-1042",
+    "title": "West region latency incident",
+    "body": "Incident 1042 increased latency in the west region. Error code RAN-204 accompanied a tower handoff loop. Pinning devices to tower-7 stopped the loop."
+  },
+  {
+    "id": "runbook-device-02",
+    "title": "Device-specific connectivity",
+    "body": "For a single disconnected device, verify firmware, SIM status, and neighboring devices before escalating to network operations."
+  }
+]
+
