@@ -1,13 +1,37 @@
 from __future__ import annotations
 
-import json
+import os
+import shutil
 import sqlite3
 from pathlib import Path
 
+ASSET_NAMES = ("documents.json", "graph.json", "inventory.xml")
+
+
+def seed_root() -> Path:
+    return Path(__file__).with_name("data")
+
+
+def prepare(root: Path, *, reset: bool = False) -> Path:
+    """Materialize an independent, writable demo dataset from packaged seeds."""
+    root.mkdir(parents=True, exist_ok=True)
+    for name in ASSET_NAMES:
+        destination = root / name
+        if reset or not destination.exists():
+            shutil.copyfile(seed_root() / name, destination)
+    initialize_database(root, reset=reset)
+    return root
+
 
 def initialize(root: Path) -> None:
-    root.mkdir(parents=True, exist_ok=True)
+    """Backward-compatible alias for preparing demo data."""
+    prepare(root)
+
+
+def initialize_database(root: Path, *, reset: bool = False) -> None:
     database = root / "demo.db"
+    if database.exists() and not reset:
+        return
     connection = sqlite3.connect(database)
     try:
         connection.executescript("""
@@ -29,5 +53,5 @@ def initialize(root: Path) -> None:
 
 
 def default_root() -> Path:
-    return Path(__file__).resolve().parents[2] / "examples"
-
+    configured = os.environ.get("VAQP_DATA_DIR")
+    return Path(configured) if configured else Path.home() / ".vaqp" / "demo"

@@ -15,7 +15,7 @@ class HeuristicPlanner:
         Strategy.SQL: ("average", "count", "how many", "highest", "lowest", "latency", "measurement", "metric"),
         Strategy.GRAPH: ("connected", "path", "neighbor", "depends", "tower", "region", "relationship", "caused"),
         Strategy.VECTOR: ("similar", "explain", "incident", "runbook", "remediation", "why"),
-        Strategy.FULL_TEXT: ("exact", "error code", "message", "contains", "phrase"),
+        Strategy.FULL_TEXT: ("exact", "error code", "message", "contains", "containing", "phrase"),
         Strategy.HIERARCHICAL: ("xml", "json", "nested", "inventory", "firmware", "model"),
     }
 
@@ -36,10 +36,14 @@ class HeuristicPlanner:
         confidence = min(0.95, 0.52 + score * 0.13)
         fallback = self._fallback(strategy, catalog)
         return PlanStep(
-            id=f"step-{index}", question=question, strategy=strategy,
-            query=self._compile(question, strategy), confidence=confidence,
+            id=f"step-{index}",
+            question=question,
+            strategy=strategy,
+            query=self._compile(question, strategy),
+            confidence=confidence,
             estimated_cost=self._cost(strategy),
-            rationale=f"matched {score} routing signal(s) for {strategy.value}", fallback=fallback,
+            rationale=f"matched {score} routing signal(s) for {strategy.value}",
+            fallback=fallback,
         )
 
     @staticmethod

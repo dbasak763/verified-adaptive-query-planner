@@ -1,0 +1,15 @@
+{
+  "nodes": [
+    {"id": "device-101", "type": "device"},
+    {"id": "device-102", "type": "device"},
+    {"id": "tower-7", "type": "tower"},
+    {"id": "west", "type": "region"},
+    {"id": "profile-9", "type": "software_profile"}
+  ],
+  "edges": [
+    {"source": "device-101", "target": "tower-7", "type": "served_by"},
+    {"source": "device-102", "target": "tower-7", "type": "served_by"},
+    {"source": "tower-7", "target": "west", "type": "located_in"},
+    {"source": "tower-7", "target": "profile-9", "type": "runs"}
+  ]
+}

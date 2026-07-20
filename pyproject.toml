@@ -1,19 +1,21 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "verified-adaptive-query-planner"
-version = "0.1.0"
+version = "1.0.0"
 description = "Verified, cost-aware query planning across relational, graph, document, and hierarchical data"
 readme = "README.md"
 requires-python = ">=3.11"
-license = {text = "MIT"}
+license = "MIT"
+license-files = ["LICENSE"]
 authors = [{name = "Diwakar Basak"}]
 dependencies = []
 
 [project.optional-dependencies]
-dev = ["pytest>=8,<10"]
+dev = ["build>=1.2,<2", "pytest>=8,<10", "pytest-cov>=5,<8", "ruff>=0.12,<1"]
+production = ["neo4j>=5.26,<6", "psycopg[binary]>=3.2,<4"]
 
 [project.scripts]
 vaqp = "vaqp.cli:main"
@@ -21,6 +23,16 @@ vaqp = "vaqp.cli:main"
 [tool.setuptools.packages.find]
 where = ["src"]
 
+[tool.setuptools.package-data]
+vaqp = ["data/*.json", "data/*.xml"]
+
 [tool.pytest.ini_options]
 pythonpath = ["src"]
 testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 200
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]

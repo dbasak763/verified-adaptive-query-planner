@@ -1,32 +1,24 @@
 from __future__ import annotations
 
 import json
-import os
 from dataclasses import dataclass
-from urllib.request import Request, urlopen
 
 from .catalog import Catalog
 from .models import PlanStep, QueryPlan, Strategy
 from .planner import HeuristicPlanner
+from .providers import ChatCompletionsClient, ProviderError
 
 
 @dataclass
 class LLMPlanner:
     """Structured planner for OpenAI-compatible chat-completions endpoints."""
 
-    base_url: str
-    api_key: str
-    model: str
-    timeout_seconds: float = 20.0
+    client: ChatCompletionsClient
     name: str = "llm-structured-v1"
 
     @classmethod
-    def from_env(cls) -> "LLMPlanner":
-        return cls(
-            base_url=os.environ["VAQP_LLM_BASE_URL"].rstrip("/"),
-            api_key=os.environ["VAQP_LLM_API_KEY"],
-            model=os.environ["VAQP_LLM_MODEL"],
-        )
+    def from_env(cls) -> LLMPlanner:
+        return cls(ChatCompletionsClient.from_env())
 
     def plan(self, question: str, catalog: Catalog) -> QueryPlan:
         strategies = sorted(strategy.value for strategy in catalog.strategies)
@@ -35,27 +27,21 @@ class LLMPlanner:
             "available_strategies": strategies,
             "question": question,
             "output_contract": {
-                "steps": [{
-                    "question": "sub-question", "strategy": "one available strategy",
-                    "query": "executable query or retrieval text", "confidence": "0..1",
-                    "estimated_cost": "0..1", "rationale": "short reason", "fallback": "strategy or null",
-                }]
+                "steps": [
+                    {
+                        "question": "sub-question",
+                        "strategy": "one available strategy",
+                        "query": "executable query or retrieval text",
+                        "confidence": "0..1",
+                        "estimated_cost": "0..1",
+                        "rationale": "short reason",
+                        "fallback": "strategy or null",
+                    }
+                ]
             },
             "rules": ["Return JSON only.", "SQL must be one read-only SELECT or WITH query.", "Prefer direct when retrieval is unnecessary."],
         }
-        payload = json.dumps({
-            "model": self.model,
-            "temperature": 0,
-            "response_format": {"type": "json_object"},
-            "messages": [{"role": "user", "content": json.dumps(prompt)}],
-        }).encode()
-        request = Request(
-            f"{self.base_url}/chat/completions", data=payload,
-            headers={"Authorization": f"Bearer {self.api_key}", "Content-Type": "application/json"},
-            method="POST",
-        )
-        with urlopen(request, timeout=self.timeout_seconds) as response:
-            content = json.loads(response.read())["choices"][0]["message"]["content"]
+        content = self.client.complete([{"role": "user", "content": json.dumps(prompt)}], json_mode=True)
         data = json.loads(content)
         steps = tuple(self._step(item, index, catalog) for index, item in enumerate(data["steps"], 1))
         if not steps:
@@ -75,9 +61,14 @@ class LLMPlanner:
         if not 0 <= confidence <= 1 or not 0 <= cost <= 1:
             raise ValueError("confidence and cost must be in [0, 1]")
         return PlanStep(
-            id=f"step-{index}", question=str(item["question"]), strategy=strategy,
-            query=str(item["query"]), confidence=confidence, estimated_cost=cost,
-            rationale=str(item["rationale"]), fallback=fallback,
+            id=f"step-{index}",
+            question=str(item["question"]),
+            strategy=strategy,
+            query=str(item["query"]),
+            confidence=confidence,
+            estimated_cost=cost,
+            rationale=str(item["rationale"]),
+            fallback=fallback,
         )
 
 
@@ -93,6 +84,6 @@ class ResilientPlanner:
     def plan(self, question: str, catalog: Catalog) -> QueryPlan:
         try:
             return self.primary.plan(question, catalog)
-        except Exception:
+        except (ValueError, KeyError, TypeError, json.JSONDecodeError, OSError, ProviderError):
             plan = self.fallback.plan(question, catalog)
             return QueryPlan(plan.question, plan.steps, planner=f"{plan.planner}:llm-fallback")

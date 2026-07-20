@@ -1,5 +1,7 @@
 # Verified Adaptive Query Planner
 
+[![CI](https://github.com/dbasak763/verified-adaptive-query-planner/actions/workflows/ci.yml/badge.svg)](https://github.com/dbasak763/verified-adaptive-query-planner/actions/workflows/ci.yml)
+
 A research-oriented AI system that plans, executes, verifies, and repairs natural-language queries across relational, graph, document, and hierarchical data.
 
 The project modernizes the ideas in [`dbasak763/xquery-processor`](https://github.com/dbasak763/xquery-processor): query parsing and execution remain important, but XML becomes one tool in a heterogeneous, confidence-aware plan rather than the product boundary.
@@ -16,20 +18,22 @@ question -> decompose -> route -> compile -> execute -> verify -> repair -> answ
                     cost/conf.   provenance   deterministic checks
 ```
 
-## Implemented MVP
+## Implemented system
 
 - Six routes: read-only SQL, graph traversal, semantic retrieval, full-text retrieval, hierarchical XML, and direct response
-- Auditable heuristic planner plus an optional structured LLM planner
+- Auditable offline planner plus an optional structured LLM planner with validated JSON output and automatic fallback
 - Multi-step question decomposition
 - Per-step confidence, estimated cost, rationale, and fallback strategy
 - Execution-guided fallback when a route errors or returns no result
-- Verification of execution completeness, non-empty results, evidence coverage, provenance, and SQL read-only constraints
-- SQLite, in-memory graph, lightweight hybrid document, and safe XML adapters
+- Verification of trace integrity, bounded plan values, non-empty results, evidence coverage, provenance, and SQL read-only constraints
+- Reproducible local feature embeddings and full-text retrieval with separate ranking paths
+- SQLite/in-memory demo adapters and PostgreSQL/Neo4j production adapters, including a native Neo4j cosine-vector index
 - Adapter for the executable JAR produced by the original XQuery processor
 - JSON CLI, dependency-free HTTP API, health check, and Prometheus metrics
-- Reproducible evaluation dataset and CI
+- Packaged demo data that is materialized without overwriting user changes
+- A 26-case routing benchmark and CI across Python 3.11–3.13, wheel builds, container builds, and container smoke tests
 
-The local retriever and graph engine are deliberately dependency-free baselines. The connector interfaces are the replacement points for PostgreSQL/pgvector, Neo4j, and production embedding services.
+The default profile is self-contained and dependency-free. The production profile switches structured and graph execution to PostgreSQL and Neo4j while keeping the same planner, evidence, repair, and verification contracts.
 
 ## Quick start
 
@@ -54,7 +58,7 @@ PYTHONPATH=src python evaluation/run.py
 Run the API:
 
 ```bash
-vaqp serve --host 0.0.0.0 --port 8080
+vaqp --data-dir .runtime serve --host 0.0.0.0 --port 8080
 curl -s http://localhost:8080/query \
   -H 'content-type: application/json' \
   -d '{"question":"Find the exact error code RAN-204"}'
@@ -63,7 +67,7 @@ curl -s http://localhost:8080/metrics
 
 ## Optional LLM planner
 
-The LLM planner calls any endpoint implementing the chat-completions request/response shape, enforces a JSON plan contract, validates strategies and bounds, and automatically falls back to the deterministic planner if the provider is unavailable or produces an invalid plan.
+The LLM planner calls any endpoint implementing the chat-completions request/response shape, enforces a JSON plan contract, validates strategies and bounds, and automatically falls back to the deterministic planner if the provider is unavailable or produces an invalid plan. The same configured provider supplies direct answers; without it, a small offline knowledge base makes the demo route deterministic and testable.
 
 ```bash
 export VAQP_LLM_BASE_URL="https://your-provider.example/v1"
@@ -73,6 +77,25 @@ vaqp --planner llm query "Which region is degraded and what runbook should I use
 ```
 
 Provider-generated SQL still passes through the connector's read-only enforcement.
+
+## Containers
+
+Run the complete self-contained profile:
+
+```bash
+docker compose up --build
+curl -s http://localhost:8080/readyz
+```
+
+The container runs as a non-root user on a read-only filesystem. `/data` and `/tmp` are explicit writable `tmpfs` mounts.
+
+Run with real PostgreSQL and Neo4j services (including Neo4j vector indexing):
+
+```bash
+docker compose -f compose.production.yaml up --build
+```
+
+The application waits for both databases, initializes the PostgreSQL telemetry table, and idempotently seeds the Neo4j demo graph before traversal.
 
 ## Reuse the XQuery processor
 
@@ -91,16 +114,22 @@ See [docs/architecture.md](docs/architecture.md) for component boundaries, verif
 
 ## Evaluation
 
-`evaluation/questions.jsonl` is a small smoke benchmark covering every strategy. `evaluation/run.py` reports routing accuracy, verification pass rate, and mean end-to-end latency. It is intentionally easy to extend with answer-quality judgments, token cost, execution cost, calibration error, and Pareto-frontier experiments.
+`evaluation/questions.jsonl` covers all six strategies with 26 representative prompts. `evaluation/run.py` reports routing accuracy, verification pass rate, and mean end-to-end latency, and accepts minimum thresholds for CI. It remains a routing/system benchmark—not evidence of general model quality.
+
+See [docs/evaluation.md](docs/evaluation.md) for the measured v1.0 baseline, coverage boundaries, and instructions for adding a research-grade dataset.
 
 ## Development
 
 ```bash
 python -m pip install -e '.[dev]'
 pytest -q
+make coverage
+make evaluate
+python -m build
 ```
+
+Test coverage includes routing, execution, repair, provenance, semantic and lexical retrieval, SQL/XML safety, provider request/response handling, XQuery process isolation, HTTP endpoints, production adapter selection, demo-data preservation, and deployment configuration.
 
 ## License
 
 MIT
-

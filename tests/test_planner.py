@@ -1,13 +1,13 @@
 from pathlib import Path
 
 from vaqp.catalog import Catalog
-from vaqp.demo import initialize
+from vaqp.demo import prepare
 from vaqp.models import Strategy
 from vaqp.planner import HeuristicPlanner
 
 
 def catalog(tmp_path: Path) -> Catalog:
-    initialize(tmp_path)
+    prepare(tmp_path)
     return Catalog.demo(tmp_path)
 
 
@@ -28,4 +28,3 @@ def test_routes_representative_questions(tmp_path):
 def test_decomposes_multi_part_question(tmp_path):
     plan = HeuristicPlanner().plan("count measurements by region and then find the runbook for degradation", catalog(tmp_path))
     assert [step.strategy for step in plan.steps] == [Strategy.SQL, Strategy.VECTOR]
-

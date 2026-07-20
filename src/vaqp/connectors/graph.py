@@ -20,7 +20,9 @@ class GraphConnector:
             adjacency[edge["source"].lower()].append((edge["target"].lower(), edge["type"]))
             adjacency[edge["target"].lower()].append((edge["source"].lower(), edge["type"]))
         mentioned = [node_id for node_id in nodes if re.search(rf"\b{re.escape(node_id)}\b", question.lower())]
-        start = mentioned[0] if mentioned else next(iter(nodes))
+        if not mentioned:
+            raise ValueError("graph question must name a known entity")
+        start = mentioned[0]
         queue = deque([(start, 0)])
         visited = {start}
         seen_edges: set[tuple[str, str]] = set()
