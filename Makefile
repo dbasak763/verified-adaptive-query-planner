@@ -16,4 +16,4 @@ build:
 	python -m build
 
 run:
-	PYTHONPATH=src python -m vaqp.cli query "What is the average signal quality by region?"
+	PYTHONPATH=src python -m vaqp.cli query "What is the average faithfulness score by model family?"

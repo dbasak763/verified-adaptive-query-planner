@@ -6,7 +6,7 @@ from pathlib import Path
 from statistics import mean
 
 from vaqp.catalog import Catalog
-from vaqp.demo import initialize
+from vaqp.demo import prepare
 from vaqp.engine import QueryEngine
 
 
@@ -17,7 +17,7 @@ def main() -> None:
     args = parser.parse_args()
     root = Path(__file__).resolve().parents[1]
     data_dir = root / "build" / "evaluation-data"
-    initialize(data_dir)
+    prepare(data_dir, reset=True)
     engine = QueryEngine(Catalog.demo(data_dir))
     cases = [json.loads(line) for line in (root / "evaluation" / "questions.jsonl").read_text().splitlines() if line]
     records = []

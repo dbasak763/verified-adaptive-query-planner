@@ -35,17 +35,17 @@ def initialize_database(root: Path, *, reset: bool = False) -> None:
     connection = sqlite3.connect(database)
     try:
         connection.executescript("""
-            DROP TABLE IF EXISTS telemetry;
-            CREATE TABLE telemetry (
-                device_id TEXT NOT NULL, region TEXT NOT NULL,
-                signal_quality REAL NOT NULL, latency_ms REAL NOT NULL,
-                recorded_at TEXT NOT NULL
+            DROP TABLE IF EXISTS evaluations;
+            CREATE TABLE evaluations (
+                run_id TEXT NOT NULL, model_family TEXT NOT NULL, benchmark TEXT NOT NULL,
+                faithfulness_score REAL NOT NULL, groundedness_score REAL NOT NULL,
+                token_cost_usd REAL NOT NULL, evaluated_at TEXT NOT NULL
             );
-            INSERT INTO telemetry VALUES
-                ('device-101', 'west', 61.0, 48.0, '2026-07-18T10:00:00Z'),
-                ('device-102', 'west', 57.0, 54.0, '2026-07-18T10:01:00Z'),
-                ('device-201', 'east', 88.0, 21.0, '2026-07-18T10:00:00Z'),
-                ('device-202', 'east', 84.0, 24.0, '2026-07-18T10:01:00Z');
+            INSERT INTO evaluations VALUES
+                ('eval-101', 'router-small', 'faq-rag', 0.91, 0.88, 0.014, '2026-07-18T10:00:00Z'),
+                ('eval-102', 'router-small', 'policy-rag', 0.86, 0.83, 0.012, '2026-07-18T10:01:00Z'),
+                ('eval-201', 'router-medium', 'faq-rag', 0.95, 0.93, 0.027, '2026-07-18T10:00:00Z'),
+                ('eval-202', 'router-medium', 'policy-rag', 0.92, 0.90, 0.025, '2026-07-18T10:01:00Z');
         """)
         connection.commit()
     finally:

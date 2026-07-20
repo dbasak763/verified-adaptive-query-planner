@@ -40,7 +40,7 @@ def test_health_readiness_and_capabilities(api):
 def test_query_endpoint_returns_verified_trace(api):
     request = Request(
         f"{api}/query",
-        data=json.dumps({"question": "What is the average signal quality by region?"}).encode(),
+        data=json.dumps({"question": "What is the average faithfulness score by model family?"}).encode(),
         headers={"Content-Type": "application/json"},
         method="POST",
     )

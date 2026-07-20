@@ -10,4 +10,5 @@
 - Added SQL/XML/XQuery safety limits, repair tracing, readiness, capabilities, and metrics.
 - Added Python 3.11–3.13 CI, packaging, container smoke tests, and production-service integration tests.
 - Added native Neo4j vector indexing with deterministic 384-dimensional document embeddings.
-- Expanded automated coverage to 42 tests and the routing benchmark to 26 cases.
+- Replaced the telecom-style fixture with an AI reliability workload covering evaluation runs, model/data lineage, grounding guides, failure reports, and an artifact registry.
+- Expanded automated coverage to 43 tests and the routing benchmark to 26 cases.

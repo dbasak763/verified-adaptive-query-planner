@@ -26,4 +26,4 @@ curl --fail --silent http://127.0.0.1:18080/healthz
 curl --fail --silent http://127.0.0.1:18080/capabilities
 curl --fail --silent --request POST http://127.0.0.1:18080/query \
   --header 'content-type: application/json' \
-  --data '{"question":"Which devices are connected to tower-7?"}'
+  --data '{"question":"Which model was produced by pipeline-rag-eval?"}'

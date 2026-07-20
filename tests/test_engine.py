@@ -13,27 +13,27 @@ def build_engine(tmp_path: Path) -> QueryEngine:
 
 
 def test_sql_is_executed_and_verified(tmp_path):
-    response = build_engine(tmp_path).query("What is the average signal quality by region?")
+    response = build_engine(tmp_path).query("What is the average faithfulness score by model family?")
     assert response.verification.passed
     assert response.results[0].step.strategy == Strategy.SQL
-    assert response.results[0].answer[0]["region"] == "west"
-    assert "[telemetry-sql:row:1]" in response.answer
+    assert response.results[0].answer[0]["model_family"] == "router-medium"
+    assert "[evaluations-sql:row:1]" in response.answer
 
 
 def test_graph_result_has_provenance(tmp_path):
-    response = build_engine(tmp_path).query("Which devices are connected to tower-7?")
+    response = build_engine(tmp_path).query("Which model was produced by pipeline-rag-eval?")
     assert response.verification.passed
-    assert any("tower-7" in evidence.content for evidence in response.results[0].evidence)
+    assert any("pipeline-rag-eval" in evidence.content for evidence in response.results[0].evidence)
 
 
-def test_hierarchical_query_filters_model(tmp_path):
-    response = build_engine(tmp_path).query("Which inventory devices use model XR5?")
+def test_hierarchical_query_filters_runtime(tmp_path):
+    response = build_engine(tmp_path).query("Which registry artifacts use runtime python311?")
     assert response.verification.passed
     assert len(response.results[0].answer) == 2
 
 
 def test_response_serializes(tmp_path):
-    response = build_engine(tmp_path).query("Find the runbook for signal degradation")
+    response = build_engine(tmp_path).query("Find the guide for low grounding recovery")
     assert json.dumps(response.to_dict())
 
 
@@ -59,7 +59,7 @@ def test_empty_primary_route_is_repaired(tmp_path):
             return [], []
 
     engine.connectors[Strategy.VECTOR] = EmptyConnector()
-    response = engine.query("Find the runbook for signal degradation")
+    response = engine.query("Find the guide for low grounding recovery")
     assert response.verification.passed
     assert response.results[0].repaired
     assert response.results[0].step.strategy == Strategy.FULL_TEXT

@@ -49,9 +49,9 @@ def test_llm_planner_validates_structured_plan(tmp_path):
         {
             "steps": [
                 {
-                    "question": "count telemetry",
+                    "question": "count evaluation runs",
                     "strategy": "sql",
-                    "query": "SELECT COUNT(*) FROM telemetry",
+                    "query": "SELECT COUNT(*) FROM evaluations",
                     "confidence": 0.9,
                     "estimated_cost": 0.2,
                     "rationale": "aggregation",
@@ -61,7 +61,7 @@ def test_llm_planner_validates_structured_plan(tmp_path):
         }
     )
     catalog = Catalog().register(Source("sql", Strategy.SQL, "sql")).register(Source("text", Strategy.FULL_TEXT, "text"))
-    plan = LLMPlanner(client_with_content(content)).plan("count telemetry", catalog)
+    plan = LLMPlanner(client_with_content(content)).plan("count evaluation runs", catalog)
     assert plan.steps[0].strategy == Strategy.SQL
     assert plan.planner == "llm-structured-v1"
 

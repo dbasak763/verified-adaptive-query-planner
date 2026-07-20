@@ -8,7 +8,7 @@ def test_cli_query_returns_json(tmp_path, monkeypatch, capsys):
     monkeypatch.setattr(
         sys,
         "argv",
-        ["vaqp", "--data-dir", str(tmp_path), "query", "What is the average signal quality by region?"],
+        ["vaqp", "--data-dir", str(tmp_path), "query", "What is the average faithfulness score by model family?"],
     )
     main()
     body = json.loads(capsys.readouterr().out)

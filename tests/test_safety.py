@@ -14,15 +14,15 @@ def test_sql_connector_rejects_mutations(tmp_path: Path):
     sqlite3.connect(database).close()
     source = Source("test", Strategy.SQL, "test", {"path": str(database)})
     with pytest.raises(ValueError):
-        SQLiteConnector().execute("DROP TABLE telemetry", "drop it", source)
+        SQLiteConnector().execute("DROP TABLE evaluations", "drop it", source)
 
 
 @pytest.mark.parametrize(
     "query",
     [
-        "SELECT 1; DROP TABLE telemetry",
+        "SELECT 1; DROP TABLE evaluations",
         "SELECT 1 -- hidden mutation",
-        "WITH changed AS (DELETE FROM telemetry RETURNING *) SELECT * FROM changed",
+        "WITH changed AS (DELETE FROM evaluations RETURNING *) SELECT * FROM changed",
     ],
 )
 def test_sql_connector_rejects_stacked_or_disguised_mutations(tmp_path: Path, query: str):

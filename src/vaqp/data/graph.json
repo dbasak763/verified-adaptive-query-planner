@@ -1,15 +1,15 @@
 {
   "nodes": [
-    {"id": "device-101", "type": "device"},
-    {"id": "device-102", "type": "device"},
-    {"id": "tower-7", "type": "tower"},
-    {"id": "west", "type": "region"},
-    {"id": "profile-9", "type": "software_profile"}
+    {"id": "dataset-support-v2", "type": "dataset"},
+    {"id": "pipeline-rag-eval", "type": "evaluation_pipeline"},
+    {"id": "model-router-v1", "type": "model"},
+    {"id": "suite-grounding", "type": "evaluation_suite"},
+    {"id": "report-release-12", "type": "evaluation_report"}
   ],
   "edges": [
-    {"source": "device-101", "target": "tower-7", "type": "served_by"},
-    {"source": "device-102", "target": "tower-7", "type": "served_by"},
-    {"source": "tower-7", "target": "west", "type": "located_in"},
-    {"source": "tower-7", "target": "profile-9", "type": "runs"}
+    {"source": "pipeline-rag-eval", "target": "dataset-support-v2", "type": "CONSUMES"},
+    {"source": "pipeline-rag-eval", "target": "model-router-v1", "type": "PRODUCES"},
+    {"source": "model-router-v1", "target": "suite-grounding", "type": "EVALUATED_BY"},
+    {"source": "suite-grounding", "target": "report-release-12", "type": "SUMMARIZED_IN"}
   ]
 }

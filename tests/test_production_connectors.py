@@ -33,7 +33,7 @@ def test_postgres_connector_uses_read_only_transaction(monkeypatch):
 
         def fetchmany(self, limit):
             assert limit == 100
-            return [{"region": "west", "count": 2}]
+            return [{"benchmark": "faq-rag", "count": 2}]
 
     psycopg = ModuleType("psycopg")
     psycopg.connect = lambda *args, **kwargs: Connection()
@@ -42,8 +42,8 @@ def test_postgres_connector_uses_read_only_transaction(monkeypatch):
     monkeypatch.setitem(sys.modules, "psycopg", psycopg)
     monkeypatch.setitem(sys.modules, "psycopg.rows", rows_module)
     source = Source("postgres", Strategy.SQL, "postgres", {"dsn": "postgresql://test"})
-    rows, evidence = PostgresConnector().execute("SELECT region, COUNT(*) FROM telemetry GROUP BY region", "count", source)
-    assert rows[0]["region"] == "west"
+    rows, evidence = PostgresConnector().execute("SELECT benchmark, COUNT(*) FROM evaluations GROUP BY benchmark", "count", source)
+    assert rows[0]["benchmark"] == "faq-rag"
     assert executed[0] == "SET TRANSACTION READ ONLY"
     assert evidence[0].source == "postgres"
 
@@ -51,7 +51,7 @@ def test_postgres_connector_uses_read_only_transaction(monkeypatch):
 def test_postgres_connector_rejects_mutation_before_connecting():
     source = Source("postgres", Strategy.SQL, "postgres", {"dsn": "postgresql://test"})
     with pytest.raises(ValueError):
-        PostgresConnector().execute("DELETE FROM telemetry", "delete", source)
+        PostgresConnector().execute("DELETE FROM evaluations", "delete", source)
 
 
 def test_neo4j_connector_uses_parameterized_bounded_query(monkeypatch):
@@ -60,7 +60,7 @@ def test_neo4j_connector_uses_parameterized_bounded_query(monkeypatch):
     class Driver(Context):
         def execute_query(self, query, **kwargs):
             calls.append((query, kwargs))
-            return SimpleNamespace(records=[{"from": "tower-7", "relation": "served_by", "to": "device-101"}])
+            return SimpleNamespace(records=[{"from": "pipeline-rag-eval", "relation": "PRODUCES", "to": "model-router-v1"}])
 
     graph_database = SimpleNamespace(driver=lambda *args, **kwargs: Driver())
     neo4j = ModuleType("neo4j")
@@ -72,10 +72,10 @@ def test_neo4j_connector_uses_parameterized_bounded_query(monkeypatch):
         "neo4j",
         {"uri": "bolt://test", "user": "neo4j", "password": "secret", "database": "neo4j"},
     )
-    rows, evidence = Neo4jConnector().execute("tower-7", "Which devices connect to tower-7?", source)
-    assert rows[0]["to"] == "device-101"
+    rows, evidence = Neo4jConnector().execute("pipeline-rag-eval", "Which model was produced by pipeline-rag-eval?", source)
+    assert rows[0]["to"] == "model-router-v1"
     assert "[*1..2]" in calls[0][0]
-    assert calls[0][1]["entity"] == "tower-7"
+    assert calls[0][1]["entity"] == "pipeline-rag-eval"
     assert evidence[0].locator == "neo4j-edge:1"
 
 
@@ -92,9 +92,9 @@ def test_neo4j_vector_connector_creates_and_queries_index(tmp_path, monkeypatch)
                 return SimpleNamespace(
                     records=[
                         {
-                            "id": "runbook-signal-01",
-                            "title": "Regional signal degradation",
-                            "body": "Inspect tower configuration changes.",
+                            "id": "guide-grounding-01",
+                            "title": "Recovering from low grounding scores",
+                            "body": "Restore the last validated index.",
                             "score": 0.91,
                         }
                     ]
@@ -111,8 +111,8 @@ def test_neo4j_vector_connector_creates_and_queries_index(tmp_path, monkeypatch)
         "vectors",
         {"uri": "bolt://test", "user": "neo4j", "password": "secret", "path": str(tmp_path / "documents.json")},
     )
-    rows, evidence = Neo4jVectorConnector().execute("signal degradation", "signal degradation", source)
-    assert rows[0]["locator"] == "runbook-signal-01"
+    rows, evidence = Neo4jVectorConnector().execute("grounding recovery", "grounding recovery", source)
+    assert rows[0]["locator"] == "guide-grounding-01"
     assert evidence[0].score == 0.91
     assert any("CREATE VECTOR INDEX" in query for query, _ in calls)
     query_call = next(kwargs for query, kwargs in calls if "queryNodes" in query)

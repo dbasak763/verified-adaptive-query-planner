@@ -1,26 +1,26 @@
-{"question":"What is the average signal quality by region?","expected_strategy":"sql"}
-{"question":"Count measurements by region","expected_strategy":"sql"}
-{"question":"How many telemetry measurements exist in each region?","expected_strategy":"sql"}
-{"question":"Show the highest latency measurements","expected_strategy":"sql"}
-{"question":"List the latest signal metrics","expected_strategy":"sql"}
-{"question":"Which devices are connected to tower-7?","expected_strategy":"graph"}
-{"question":"Show the path from device-101","expected_strategy":"graph"}
-{"question":"Which neighbors does tower-7 have?","expected_strategy":"graph"}
-{"question":"What relationship does profile-9 have to tower-7?","expected_strategy":"graph"}
-{"question":"What caused the tower-7 issue?","expected_strategy":"graph"}
-{"question":"Find the runbook for signal degradation","expected_strategy":"vector"}
-{"question":"Find a similar incident involving latency","expected_strategy":"vector"}
-{"question":"Explain radio reception deterioration remediation","expected_strategy":"vector"}
-{"question":"Why did signal quality decline?","expected_strategy":"vector"}
-{"question":"Find the firmware rollback runbook","expected_strategy":"vector"}
-{"question":"Find the exact error code RAN-204","expected_strategy":"full_text"}
-{"question":"Find a message containing RAN-204","expected_strategy":"full_text"}
-{"question":"Search for the exact phrase tower handoff loop","expected_strategy":"full_text"}
-{"question":"Find documents containing SIM status","expected_strategy":"full_text"}
-{"question":"Which inventory devices use model XR5?","expected_strategy":"hierarchical"}
-{"question":"Show firmware values in the XML inventory","expected_strategy":"hierarchical"}
-{"question":"List nested inventory devices","expected_strategy":"hierarchical"}
-{"question":"Read the JSON-style device inventory","expected_strategy":"hierarchical"}
+{"question":"What is the average faithfulness score by model family?","expected_strategy":"sql"}
+{"question":"Count evaluation runs by benchmark","expected_strategy":"sql"}
+{"question":"How many benchmark runs exist for each suite?","expected_strategy":"sql"}
+{"question":"Show the highest groundedness scores","expected_strategy":"sql"}
+{"question":"List the latest evaluation results","expected_strategy":"sql"}
+{"question":"Which model was produced by pipeline-rag-eval?","expected_strategy":"graph"}
+{"question":"Show the dependency path from dataset-support-v2","expected_strategy":"graph"}
+{"question":"Which components depend on dataset-support-v2?","expected_strategy":"graph"}
+{"question":"What relationship connects pipeline-rag-eval and model-router-v1?","expected_strategy":"graph"}
+{"question":"What is downstream of suite-grounding?","expected_strategy":"graph"}
+{"question":"Find the guide for low grounding recovery","expected_strategy":"vector"}
+{"question":"Find a similar report about missing citations","expected_strategy":"vector"}
+{"question":"Explain evidence support deterioration remediation","expected_strategy":"vector"}
+{"question":"Why did grounding quality decline?","expected_strategy":"vector"}
+{"question":"Find the embedding drift mitigation guide","expected_strategy":"vector"}
+{"question":"Find the exact evaluation code EVAL-217","expected_strategy":"full_text"}
+{"question":"Find a message containing EVAL-217","expected_strategy":"full_text"}
+{"question":"Search for the exact phrase refreshed index","expected_strategy":"full_text"}
+{"question":"Find documents containing deterministic judge inputs","expected_strategy":"full_text"}
+{"question":"Which registry artifacts use runtime python311?","expected_strategy":"hierarchical"}
+{"question":"Show precision values in the XML artifact registry","expected_strategy":"hierarchical"}
+{"question":"List nested registry artifacts","expected_strategy":"hierarchical"}
+{"question":"Read the JSON-style artifact registry","expected_strategy":"hierarchical"}
 {"question":"What does a query planner do?","expected_strategy":"direct"}
 {"question":"Define retrieval augmented generation","expected_strategy":"direct"}
 {"question":"What is RAG?","expected_strategy":"direct"}

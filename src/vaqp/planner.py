@@ -12,11 +12,11 @@ class HeuristicPlanner:
 
     name = "heuristic-v1"
     _signals: dict[Strategy, tuple[str, ...]] = {
-        Strategy.SQL: ("average", "count", "how many", "highest", "lowest", "latency", "measurement", "metric"),
-        Strategy.GRAPH: ("connected", "path", "neighbor", "depends", "tower", "region", "relationship", "caused"),
-        Strategy.VECTOR: ("similar", "explain", "incident", "runbook", "remediation", "why"),
-        Strategy.FULL_TEXT: ("exact", "error code", "message", "contains", "containing", "phrase"),
-        Strategy.HIERARCHICAL: ("xml", "json", "nested", "inventory", "firmware", "model"),
+        Strategy.SQL: ("average", "count", "how many", "highest", "lowest", "evaluation", "benchmark", "score", "cost"),
+        Strategy.GRAPH: ("connected", "path", "neighbor", "depends", "pipeline", "dataset", "relationship", "produced", "upstream", "downstream"),
+        Strategy.VECTOR: ("similar", "explain", "report", "guide", "remediation", "why", "semantic"),
+        Strategy.FULL_TEXT: ("exact", "error code", "evaluation code", "message", "contains", "containing", "phrase"),
+        Strategy.HIERARCHICAL: ("xml", "json", "nested", "registry", "runtime", "artifact", "format", "precision"),
     }
 
     def plan(self, question: str, catalog: Catalog) -> QueryPlan:
@@ -50,18 +50,23 @@ class HeuristicPlanner:
     def _compile(question: str, strategy: Strategy) -> str:
         lowered = question.lower()
         if strategy == Strategy.SQL:
-            if "average" in lowered and "signal" in lowered:
-                return "SELECT region, ROUND(AVG(signal_quality), 2) AS avg_signal_quality FROM telemetry GROUP BY region ORDER BY avg_signal_quality"
+            if "average" in lowered and ("faithfulness" in lowered or "score" in lowered):
+                return "SELECT model_family, ROUND(CAST(AVG(faithfulness_score) AS NUMERIC), 2) AS avg_faithfulness FROM evaluations GROUP BY model_family ORDER BY avg_faithfulness DESC"
             if "count" in lowered or "how many" in lowered:
-                return "SELECT region, COUNT(*) AS measurement_count FROM telemetry GROUP BY region ORDER BY region"
-            return "SELECT device_id, region, signal_quality, latency_ms FROM telemetry ORDER BY recorded_at DESC LIMIT 10"
+                return "SELECT benchmark, COUNT(*) AS run_count FROM evaluations GROUP BY benchmark ORDER BY benchmark"
+            return "SELECT run_id, model_family, benchmark, faithfulness_score, token_cost_usd FROM evaluations ORDER BY evaluated_at DESC LIMIT 10"
         if strategy == Strategy.GRAPH:
             return question
         if strategy in (Strategy.VECTOR, Strategy.FULL_TEXT):
             return question
         if strategy == Strategy.HIERARCHICAL:
-            model = re.search(r"model\s+([\w-]+)", question, re.I)
-            return f".//device[model='{model.group(1)}']" if model else ".//device"
+            runtime = re.search(r"runtime\s+([\w.-]+)", question, re.I)
+            artifact_format = re.search(r"format\s+([\w.-]+)", question, re.I)
+            if runtime:
+                return f".//artifact[runtime='{runtime.group(1)}']"
+            if artifact_format:
+                return f".//artifact[format='{artifact_format.group(1).lower()}']"
+            return ".//artifact"
         return question
 
     @staticmethod

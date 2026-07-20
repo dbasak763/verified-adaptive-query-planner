@@ -18,11 +18,11 @@ class HashingEmbedder:
     """Deterministic local feature embeddings for reproducible vector retrieval."""
 
     _concepts = {
-        "degradation": "degradation deteriorate deterioration poor worse decline",
-        "signal": "signal radio reception connectivity",
-        "latency": "latency delay slow slowness",
-        "remediation": "remediation repair fix resolve rollback",
-        "incident": "incident outage failure alert",
+        "grounding": "grounding grounded groundedness citation citations evidence support",
+        "degradation": "degradation deteriorate deterioration poor worse decline low",
+        "remediation": "remediation repair fix resolve restore recovery mitigation rollback",
+        "evaluation": "evaluation benchmark score quality assessment",
+        "cost": "cost budget spend expensive token",
     }
 
     def __init__(self, dimensions: int = 384) -> None:

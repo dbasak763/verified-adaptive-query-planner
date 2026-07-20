@@ -35,11 +35,11 @@ class Catalog:
     def demo(cls, root: Path) -> Catalog:
         return (
             cls()
-            .register(Source("telemetry-sql", Strategy.SQL, "Structured device measurements", {"path": str(root / "demo.db")}))
-            .register(Source("network-graph", Strategy.GRAPH, "Device, tower, and region relationships", {"path": str(root / "graph.json")}))
-            .register(Source("runbooks", Strategy.VECTOR, "Operational runbooks and incident notes", {"path": str(root / "documents.json")}))
-            .register(Source("runbooks-lexical", Strategy.FULL_TEXT, "Exact-term document retrieval", {"path": str(root / "documents.json")}))
-            .register(Source("inventory", Strategy.HIERARCHICAL, "Nested device inventory", {"path": str(root / "inventory.xml")}))
+            .register(Source("evaluations-sql", Strategy.SQL, "Structured model-evaluation runs", {"path": str(root / "demo.db")}))
+            .register(Source("lineage-graph", Strategy.GRAPH, "Dataset, pipeline, model, suite, and report lineage", {"path": str(root / "graph.json")}))
+            .register(Source("evaluation-guides", Strategy.VECTOR, "Evaluation guides and failure reports", {"path": str(root / "documents.json")}))
+            .register(Source("evaluation-guides-lexical", Strategy.FULL_TEXT, "Exact-term evaluation report retrieval", {"path": str(root / "documents.json")}))
+            .register(Source("artifact-registry", Strategy.HIERARCHICAL, "Nested model artifact registry", {"path": str(root / "inventory.xml")}))
             .register(Source("language-model", Strategy.DIRECT, "Answers that need no private data"))
         )
 
@@ -51,12 +51,12 @@ class Catalog:
             raise ValueError(f"missing production configuration: {', '.join(missing)}")
         return (
             cls()
-            .register(Source("telemetry-postgres", Strategy.SQL, "PostgreSQL telemetry", {"driver": "postgres", "dsn": os.environ["VAQP_POSTGRES_DSN"]}))
+            .register(Source("evaluations-postgres", Strategy.SQL, "PostgreSQL model-evaluation runs", {"driver": "postgres", "dsn": os.environ["VAQP_POSTGRES_DSN"]}))
             .register(
                 Source(
-                    "network-neo4j",
+                    "lineage-neo4j",
                     Strategy.GRAPH,
-                    "Neo4j telemetry graph",
+                    "Neo4j model and dataset lineage graph",
                     {
                         "driver": "neo4j",
                         "uri": os.environ["VAQP_NEO4J_URI"],
@@ -69,9 +69,9 @@ class Catalog:
             )
             .register(
                 Source(
-                    "runbooks-neo4j-vector",
+                    "evaluation-guides-neo4j-vector",
                     Strategy.VECTOR,
-                    "Neo4j vector-indexed runbooks",
+                    "Neo4j vector-indexed evaluation guides",
                     {
                         "driver": "neo4j_vector",
                         "uri": os.environ["VAQP_NEO4J_URI"],
@@ -82,7 +82,7 @@ class Catalog:
                     },
                 )
             )
-            .register(Source("runbooks-lexical", Strategy.FULL_TEXT, "Exact-term retrieval", {"path": str(root / "documents.json")}))
-            .register(Source("inventory", Strategy.HIERARCHICAL, "Nested inventory", {"path": str(root / "inventory.xml")}))
+            .register(Source("evaluation-guides-lexical", Strategy.FULL_TEXT, "Exact-term evaluation report retrieval", {"path": str(root / "documents.json")}))
+            .register(Source("artifact-registry", Strategy.HIERARCHICAL, "Nested model artifact registry", {"path": str(root / "inventory.xml")}))
             .register(Source("language-model", Strategy.DIRECT, "Direct model response"))
         )

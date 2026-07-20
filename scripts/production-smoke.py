@@ -27,17 +27,18 @@ def connect_postgres():
 def seed_postgres() -> None:
     with connect_postgres() as connection, connection.cursor() as cursor:
         cursor.execute("""
-            CREATE TABLE IF NOT EXISTS telemetry (
-                device_id TEXT NOT NULL, region TEXT NOT NULL, signal_quality DOUBLE PRECISION NOT NULL,
-                latency_ms DOUBLE PRECISION NOT NULL, recorded_at TIMESTAMPTZ NOT NULL
+            CREATE TABLE IF NOT EXISTS evaluations (
+                run_id TEXT NOT NULL, model_family TEXT NOT NULL, benchmark TEXT NOT NULL,
+                faithfulness_score DOUBLE PRECISION NOT NULL, groundedness_score DOUBLE PRECISION NOT NULL,
+                token_cost_usd DOUBLE PRECISION NOT NULL, evaluated_at TIMESTAMPTZ NOT NULL
             )
         """)
-        cursor.execute("TRUNCATE telemetry")
+        cursor.execute("TRUNCATE evaluations")
         cursor.execute("""
-            INSERT INTO telemetry VALUES
-                ('device-101', 'west', 61.0, 48.0, '2026-07-18T10:00:00Z'),
-                ('device-102', 'west', 57.0, 54.0, '2026-07-18T10:01:00Z'),
-                ('device-201', 'east', 88.0, 21.0, '2026-07-18T10:00:00Z')
+            INSERT INTO evaluations VALUES
+                ('eval-101', 'router-small', 'faq-rag', 0.91, 0.88, 0.014, '2026-07-18T10:00:00Z'),
+                ('eval-102', 'router-small', 'policy-rag', 0.86, 0.83, 0.012, '2026-07-18T10:01:00Z'),
+                ('eval-201', 'router-medium', 'faq-rag', 0.95, 0.93, 0.027, '2026-07-18T10:00:00Z')
         """)
 
 
@@ -56,9 +57,9 @@ def main() -> None:
     with tempfile.TemporaryDirectory(prefix="vaqp-production-") as directory:
         root = prepare(Path(directory))
         engine = QueryEngine(Catalog.production(root))
-        sql = query_until_ready(engine, "What is the average signal quality by region?", Strategy.SQL)
-        graph = query_until_ready(engine, "Which devices are connected to tower-7?", Strategy.GRAPH)
-        vector = query_until_ready(engine, "Find the runbook for signal degradation", Strategy.VECTOR)
+        sql = query_until_ready(engine, "What is the average faithfulness score by model family?", Strategy.SQL)
+        graph = query_until_ready(engine, "Which model was produced by pipeline-rag-eval?", Strategy.GRAPH)
+        vector = query_until_ready(engine, "Find the guide for low grounding recovery", Strategy.VECTOR)
         assert sql.results[0].step.strategy == Strategy.SQL
         assert graph.results[0].step.strategy == Strategy.GRAPH
         assert graph.results[0].evidence

@@ -2,13 +2,13 @@
 
 [![CI](https://github.com/dbasak763/verified-adaptive-query-planner/actions/workflows/ci.yml/badge.svg)](https://github.com/dbasak763/verified-adaptive-query-planner/actions/workflows/ci.yml)
 
-A research-oriented AI system that plans, executes, verifies, and repairs natural-language queries across relational, graph, document, and hierarchical data.
+A research-oriented AI system that plans, executes, verifies, and repairs natural-language queries across relational, graph, document, and hierarchical data. Its reference workload is an AI reliability lab investigating groundedness regressions, evaluation cost, model/data lineage, and artifact provenance.
 
 The project modernizes the ideas in [`dbasak763/xquery-processor`](https://github.com/dbasak763/xquery-processor): query parsing and execution remain important, but XML becomes one tool in a heterogeneous, confidence-aware plan rather than the product boundary.
 
 ## Why this project exists
 
-Ordinary RAG systems commit to one retrieval strategy. Real analytical questions do not. A metric aggregation belongs in SQL; a dependency path belongs in a graph; an incident explanation may need semantic retrieval; nested inventory belongs in XML/JSON; and a general question may need no retrieval at all.
+Ordinary RAG systems commit to one retrieval strategy. Real analytical questions do not. A benchmark aggregation belongs in SQL; model and dataset lineage belongs in a graph; an evaluation failure may need semantic retrieval; an artifact registry belongs in XML/JSON; and a general question may need no retrieval at all.
 
 This project makes that choice explicit and measurable:
 
@@ -44,9 +44,9 @@ python -m venv .venv
 source .venv/bin/activate
 python -m pip install -e .
 
-vaqp query "What is the average signal quality by region?"
-vaqp query "Which devices are connected to tower-7?"
-vaqp query "Count measurements by region and then find the runbook for degradation"
+vaqp query "What is the average faithfulness score by model family?"
+vaqp query "Which model was produced by pipeline-rag-eval?"
+vaqp query "Count evaluation runs by benchmark and then find the guide for grounding recovery"
 ```
 
 Run the evaluation:
@@ -61,7 +61,7 @@ Run the API:
 vaqp --data-dir .runtime serve --host 0.0.0.0 --port 8080
 curl -s http://localhost:8080/query \
   -H 'content-type: application/json' \
-  -d '{"question":"Find the exact error code RAN-204"}'
+  -d '{"question":"Find the exact evaluation code EVAL-217"}'
 curl -s http://localhost:8080/metrics
 ```
 
@@ -73,7 +73,7 @@ The LLM planner calls any endpoint implementing the chat-completions request/res
 export VAQP_LLM_BASE_URL="https://your-provider.example/v1"
 export VAQP_LLM_API_KEY="..."
 export VAQP_LLM_MODEL="your-model"
-vaqp --planner llm query "Which region is degraded and what runbook should I use?"
+vaqp --planner llm query "Which model depends on dataset-support-v2 and what grounding guide should I use?"
 ```
 
 Provider-generated SQL still passes through the connector's read-only enforcement.
@@ -95,7 +95,7 @@ Run with real PostgreSQL and Neo4j services (including Neo4j vector indexing):
 docker compose -f compose.production.yaml up --build
 ```
 
-The application waits for both databases, initializes the PostgreSQL telemetry table, and idempotently seeds the Neo4j demo graph before traversal.
+The application waits for both databases, initializes the PostgreSQL evaluation-runs table, and idempotently seeds the Neo4j lineage graph before traversal.
 
 ## Reuse the XQuery processor
 
@@ -117,6 +117,8 @@ See [docs/architecture.md](docs/architecture.md) for component boundaries, verif
 `evaluation/questions.jsonl` covers all six strategies with 26 representative prompts. `evaluation/run.py` reports routing accuracy, verification pass rate, and mean end-to-end latency, and accepts minimum thresholds for CI. It remains a routing/system benchmark—not evidence of general model quality.
 
 See [docs/evaluation.md](docs/evaluation.md) for the measured v1.0 baseline, coverage boundaries, and instructions for adding a research-grade dataset.
+
+The bundled AI-reliability fixture is deliberately small and generated, so the repository never presents invented scores as public benchmark results. Its entities and evaluation dimensions follow public-system patterns documented in [docs/dataset.md](docs/dataset.md), with a clear path for importing held-out benchmark data.
 
 ## Development
 

@@ -9,7 +9,7 @@ from ..models import Evidence
 
 
 class Neo4jConnector:
-    """Parameterized, bounded traversal over a Neo4j telemetry graph."""
+    """Parameterized, bounded traversal over a Neo4j lineage graph."""
 
     def execute(self, query: str, question: str, source: Source) -> tuple[object, list[Evidence]]:
         try:
@@ -20,7 +20,11 @@ class Neo4jConnector:
         with GraphDatabase.driver(source.config["uri"], auth=(source.config["user"], source.config["password"])) as driver:
             if seed_path:
                 self._seed(driver, Path(seed_path))
-            names = re.findall(r"\b(?:device-\d+|tower-\d+|profile-\d+|west|east)\b", question.lower())
+            if seed_path:
+                graph = json.loads(Path(seed_path).read_text())
+                names = [node["id"] for node in graph["nodes"] if re.search(rf"\b{re.escape(node['id'])}\b", question, re.I)]
+            else:
+                names = re.findall(r"\b[a-z][a-z0-9]*(?:-[a-z0-9]+)+\b", question.lower())
             if not names:
                 raise ValueError("graph question must name a known entity")
             cypher = """

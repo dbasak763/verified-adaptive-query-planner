@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<inventory>
-  <device id="device-101"><model>XR5</model><firmware>3.2.1</firmware><region>west</region></device>
-  <device id="device-102"><model>XR5</model><firmware>3.1.8</firmware><region>west</region></device>
-  <device id="device-201"><model>Q2</model><firmware>5.0.0</firmware><region>east</region></device>
-</inventory>
+<registry>
+  <artifact id="model-router-v1"><format>onnx</format><runtime>python311</runtime><precision>fp16</precision></artifact>
+  <artifact id="embedder-e5-small"><format>safetensors</format><runtime>python311</runtime><precision>fp32</precision></artifact>
+  <artifact id="reranker-mini"><format>onnx</format><runtime>java17</runtime><precision>int8</precision></artifact>
+</registry>

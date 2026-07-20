@@ -1,18 +1,22 @@
 [
   {
-    "id": "runbook-signal-01",
-    "title": "Regional signal degradation",
-    "body": "When signal quality degrades across one region, compare affected devices by serving tower and inspect recent tower configuration changes. Roll back the latest radio profile when the degradation begins immediately after deployment."
+    "id": "guide-grounding-01",
+    "title": "Recovering from low grounding scores",
+    "body": "When groundedness declines after a corpus refresh, compare citation coverage and chunk identifiers against the previous index. Restore the last validated index when retrieved evidence no longer supports generated claims."
   },
   {
-    "id": "incident-1042",
-    "title": "West region latency incident",
-    "body": "Incident 1042 increased latency in the west region. Error code RAN-204 accompanied a tower handoff loop. Pinning devices to tower-7 stopped the loop."
+    "id": "report-eval-217",
+    "title": "Missing-chunk evaluation failure",
+    "body": "Evaluation EVAL-217 failed because answer citations referenced corpus chunks that were absent from the refreshed index. Rebuilding the manifest restored evidence coverage."
   },
   {
-    "id": "runbook-device-02",
-    "title": "Device-specific connectivity",
-    "body": "For a single disconnected device, verify firmware, SIM status, and neighboring devices before escalating to network operations."
+    "id": "guide-cost-02",
+    "title": "Token-cost optimization",
+    "body": "To reduce evaluation spend without weakening coverage, cache deterministic judge inputs, sample stable scenarios less frequently, and reserve larger judges for disputed results."
+  },
+  {
+    "id": "guide-drift-03",
+    "title": "Embedding drift mitigation",
+    "body": "When retrieval quality changes after an embedding-model upgrade, run the frozen relevance suite on both indexes, inspect ranking disagreements, and promote the new index only after the regression gate passes."
   }
 ]
-
