@@ -1,4 +1,4 @@
-.PHONY: lint test coverage evaluate build run
+.PHONY: lint test coverage evaluate research-data train-router compare-routers research build run
 
 lint:
 	ruff check .
@@ -11,6 +11,17 @@ coverage:
 
 evaluate:
 	PYTHONPATH=src python evaluation/run.py --min-routing-accuracy 1 --min-verification-pass-rate 1
+
+research-data:
+	PYTHONPATH=src python evaluation/generate_research_data.py
+
+train-router:
+	PYTHONPATH=src python scripts/train_router.py
+
+compare-routers:
+	PYTHONPATH=src python evaluation/compare_routers.py --require-llm --min-learned-accuracy 0.9
+
+research: research-data train-router compare-routers
 
 build:
 	python -m build

@@ -38,6 +38,21 @@ def test_chat_client_parses_provider_response():
     assert client_with_content("grounded answer").complete([{"role": "user", "content": "question"}]) == "grounded answer"
 
 
+def test_chat_client_records_usage_latency_and_cost():
+    payload = {"choices": [{"message": {"content": "answer"}}], "usage": {"prompt_tokens": 1000, "completion_tokens": 500}}
+    client = ChatCompletionsClient(
+        "https://provider.test/v1",
+        "secret",
+        "priced-model",
+        opener=lambda request, timeout: FakeResponse(payload),
+        input_cost_per_million=2.0,
+        output_cost_per_million=8.0,
+    )
+    assert client.complete([{"role": "user", "content": "question"}]) == "answer"
+    assert client.last_usage == {"input_tokens": 1000, "output_tokens": 500, "cost_usd": 0.006}
+    assert client.last_latency_ms >= 0
+
+
 def test_chat_client_rejects_malformed_response():
     client = ChatCompletionsClient("https://provider.test/v1", "secret", "model", opener=lambda request, timeout: FakeResponse({}))
     with pytest.raises(ProviderError):

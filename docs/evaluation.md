@@ -1,6 +1,6 @@
 # Evaluation
 
-## Reproducible v1.0 baseline
+## System validation
 
 Run:
 
@@ -10,23 +10,18 @@ make coverage
 make evaluate
 ```
 
-The checked-in v1.0 suite contains 43 tests and a 26-question routing benchmark. On Python 3.12 in the development environment it produced:
+The v2.0 suite contains 49 tests and a separate 26-question executable benchmark. CI repeats unit/integration tests on Python 3.11, 3.12, and 3.13, builds the wheel and read-only container, exercises PostgreSQL and Neo4j service containers, and builds the original `xquery-processor` repository before invoking the real JAR adapter.
 
-- 43/43 tests passing
-- 90% line coverage
-- 100% routing accuracy on the curated benchmark
-- 100% verification pass rate on the curated benchmark
+The 26-case benchmark requires 100% route accuracy and 100% verification pass rate. It verifies that reference queries can actually be compiled, executed, repaired, attributed, and serialized. It is intentionally distinct from the larger router-only experiment.
 
-CI repeats the tests on Python 3.11, 3.12, and 3.13. Separate jobs build/install the wheel, start the read-only demo container, exercise the production adapters against PostgreSQL and Neo4j service containers, and build the original `xquery-processor` repository before running the real JAR adapter.
+## Router research evaluation
 
-## What these numbers establish
+The research protocol uses 1,080 training, 240 validation, and 480 held-out questions. The test split is balanced across all six strategies, template families are disjoint across splits, and every file is frozen by SHA-256 in `evaluation/research_data/manifest.json`.
 
-The results demonstrate that the reference routes, safety controls, repair path, provider boundary, evidence trace, package assets, API, and adapter contracts behave as specified for the checked-in cases. The benchmark is deterministic and catches regressions in routing behavior.
+`evaluation/compare_routers.py` measures accuracy, macro F1, confidence calibration, Brier score, negative log likelihood, router latency, normalized selected-route cost, paired bootstrap confidence intervals, and exact McNemar significance tests. Full results and interpretation boundaries are in [research.md](research.md).
 
-The bundled records are a generated AI-reliability fixture, not reported results for any named public model. This keeps offline tests deterministic and avoids presenting fabricated benchmark claims. See [dataset.md](dataset.md) for provenance and public-data extension points.
+## Scope boundaries
 
-They do not establish general question-answering quality, cross-domain generalization, LLM reliability, causal correctness, or superiority over another retrieval system.
+The research records are generated from a documented AI-reliability domain grammar. This provides controlled labels, balanced classes, and leakage-resistant template splits, but it does not establish cross-domain generalization or production answer quality. The committed Qwen comparison is a compact local prompted baseline, not a claim about all proprietary or frontier models.
 
-## Thesis-grade extension
-
-Create separate development and held-out test splits with hundreds of questions, multiple schemas and corpora, human-reviewed answers, route labels, evidence labels, and query-equivalence judgments. Report confidence calibration, route confusion matrices, evidence precision/recall, execution success, answer quality, latency, token cost, and retrieval cost. Freeze the held-out split before training or prompt iteration.
+The bundled AI-reliability records and scores are fictional fixtures, not reported results for named public models. See [dataset.md](dataset.md) for provenance and public-data extension points.

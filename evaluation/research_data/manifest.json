@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "seed": 763,
+  "splits": {
+    "test": {
+      "per_strategy": 80,
+      "records": 480,
+      "sha256": "19c9cc82b98db7909a513d88ef3ea7d82d0ec5393f1db53cfeaff4683794b88f"
+    },
+    "train": {
+      "per_strategy": 180,
+      "records": 1080,
+      "sha256": "1435e762b04475cbe7e0da8434eb829f4cf2709d78d4fee44dfa9b7332deafcb"
+    },
+    "validation": {
+      "per_strategy": 40,
+      "records": 240,
+      "sha256": "a438d228e198d1d42eb9d4e6c442ecd904953158a469ca1178759438db008127"
+    }
+  },
+  "template_disjoint": true
+}

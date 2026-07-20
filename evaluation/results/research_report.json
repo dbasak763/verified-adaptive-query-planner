@@ -1,0 +1,426 @@
+{
+  "comparisons": {
+    "fixed_graph": {
+      "accuracy_difference": 0.775,
+      "bootstrap_95_ci": [
+        0.7333333333333333,
+        0.8166666666666667
+      ],
+      "mcnemar": {
+        "discordant": 396,
+        "exact_two_sided_p": 3.3556538621586746e-97,
+        "left_correct_right_wrong": 384,
+        "right_correct_left_wrong": 12
+      }
+    },
+    "fixed_sql": {
+      "accuracy_difference": 0.775,
+      "bootstrap_95_ci": [
+        0.7375,
+        0.8125
+      ],
+      "mcnemar": {
+        "discordant": 372,
+        "exact_two_sided_p": 2.07908195312898e-112,
+        "left_correct_right_wrong": 372,
+        "right_correct_left_wrong": 0
+      }
+    },
+    "fixed_vector": {
+      "accuracy_difference": 0.775,
+      "bootstrap_95_ci": [
+        0.7375,
+        0.8125
+      ],
+      "mcnemar": {
+        "discordant": 372,
+        "exact_two_sided_p": 2.07908195312898e-112,
+        "left_correct_right_wrong": 372,
+        "right_correct_left_wrong": 0
+      }
+    },
+    "heuristic": {
+      "accuracy_difference": 0.65625,
+      "bootstrap_95_ci": [
+        0.6104166666666666,
+        0.7000000000000001
+      ],
+      "mcnemar": {
+        "discordant": 329,
+        "exact_two_sided_p": 1.451047108265606e-85,
+        "left_correct_right_wrong": 322,
+        "right_correct_left_wrong": 7
+      }
+    },
+    "prompted_language_model": {
+      "accuracy_difference": 0.30625,
+      "bootstrap_95_ci": [
+        0.26041666666666663,
+        0.3520833333333333
+      ],
+      "mcnemar": {
+        "discordant": 173,
+        "exact_two_sided_p": 2.2842769893542778e-33,
+        "left_correct_right_wrong": 160,
+        "right_correct_left_wrong": 13
+      }
+    }
+  },
+  "dataset": {
+    "balanced_classes": 6,
+    "records": 480,
+    "sha256": "19c9cc82b98db7909a513d88ef3ea7d82d0ec5393f1db53cfeaff4683794b88f",
+    "template_disjoint": true
+  },
+  "llm_baseline": {
+    "backend": "transformers_local",
+    "created_at": "2026-07-20T07:59:02.316204+00:00",
+    "dataset_sha256": "19c9cc82b98db7909a513d88ef3ea7d82d0ec5393f1db53cfeaff4683794b88f",
+    "device": "cpu",
+    "dtype": "torch.float32",
+    "few_shot_examples": 6,
+    "invalid_outputs": 7,
+    "marginal_api_cost_usd": 0.0,
+    "model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "platform": "macOS-26.5.2-arm64-arm-64bit",
+    "prompt_sha256": "34d8405dd6ef3258bccce2f255c42e461832b8d64efbf1bc2d3b33bb8fa8b37a",
+    "records": 480,
+    "temperature": 0,
+    "torch_version": "2.13.0",
+    "transformers_version": "4.57.6"
+  },
+  "model": {
+    "algorithm": "multinomial_logistic_regression_sgd",
+    "dimensions": 2048,
+    "epochs": 28,
+    "features": "hashed word 1-2 grams and character 3-5 grams",
+    "seed": 763,
+    "temperature": 0.42000000000000004,
+    "train_accuracy": 1.0,
+    "train_records": 1080,
+    "train_sha256": "1435e762b04475cbe7e0da8434eb829f4cf2709d78d4fee44dfa9b7332deafcb",
+    "validation_accuracy": 0.9125,
+    "validation_records": 240,
+    "validation_sha256": "a438d228e198d1d42eb9d4e6c442ecd904953158a469ca1178759438db008127"
+  },
+  "pareto_front": [
+    "learned",
+    "heuristic",
+    "fixed_sql"
+  ],
+  "routers": {
+    "fixed_graph": {
+      "accuracy": 0.16666666666666666,
+      "brier_score": 1.6666666666666667,
+      "confusion": {
+        "direct->graph": 80,
+        "full_text->graph": 80,
+        "graph->graph": 80,
+        "hierarchical->graph": 80,
+        "sql->graph": 80,
+        "vector->graph": 80
+      },
+      "ece_10_bin": 0.8333333333333334,
+      "macro_f1": 0.047619047619047616,
+      "mean_confidence": 1.0,
+      "mean_normalized_route_cost": 0.7,
+      "mean_router_latency_ms": 0.0,
+      "negative_log_likelihood": 23.025850929940457,
+      "p95_router_latency_ms": 0.0,
+      "reliability_bins": [
+        {
+          "accuracy": 0.16666666666666666,
+          "confidence": 1.0,
+          "count": 480,
+          "lower": 0.9,
+          "upper": 1.0
+        }
+      ],
+      "total_router_cost_usd": 0.0
+    },
+    "fixed_sql": {
+      "accuracy": 0.16666666666666666,
+      "brier_score": 1.6666666666666667,
+      "confusion": {
+        "direct->sql": 80,
+        "full_text->sql": 80,
+        "graph->sql": 80,
+        "hierarchical->sql": 80,
+        "sql->sql": 80,
+        "vector->sql": 80
+      },
+      "ece_10_bin": 0.8333333333333334,
+      "macro_f1": 0.047619047619047616,
+      "mean_confidence": 1.0,
+      "mean_normalized_route_cost": 0.25,
+      "mean_router_latency_ms": 0.0,
+      "negative_log_likelihood": 23.025850929940457,
+      "p95_router_latency_ms": 0.0,
+      "reliability_bins": [
+        {
+          "accuracy": 0.16666666666666666,
+          "confidence": 1.0,
+          "count": 480,
+          "lower": 0.9,
+          "upper": 1.0
+        }
+      ],
+      "total_router_cost_usd": 0.0
+    },
+    "fixed_vector": {
+      "accuracy": 0.16666666666666666,
+      "brier_score": 1.6666666666666667,
+      "confusion": {
+        "direct->vector": 80,
+        "full_text->vector": 80,
+        "graph->vector": 80,
+        "hierarchical->vector": 80,
+        "sql->vector": 80,
+        "vector->vector": 80
+      },
+      "ece_10_bin": 0.8333333333333334,
+      "macro_f1": 0.047619047619047616,
+      "mean_confidence": 1.0,
+      "mean_normalized_route_cost": 0.55,
+      "mean_router_latency_ms": 0.0,
+      "negative_log_likelihood": 23.025850929940457,
+      "p95_router_latency_ms": 0.0,
+      "reliability_bins": [
+        {
+          "accuracy": 0.16666666666666666,
+          "confidence": 1.0,
+          "count": 480,
+          "lower": 0.9,
+          "upper": 1.0
+        }
+      ],
+      "total_router_cost_usd": 0.0
+    },
+    "heuristic": {
+      "accuracy": 0.28541666666666665,
+      "brier_score": 0.9250866666666667,
+      "confusion": {
+        "direct->direct": 36,
+        "direct->hierarchical": 2,
+        "direct->sql": 25,
+        "direct->vector": 17,
+        "full_text->direct": 49,
+        "full_text->sql": 23,
+        "full_text->vector": 8,
+        "graph->direct": 23,
+        "graph->graph": 33,
+        "graph->sql": 11,
+        "graph->vector": 13,
+        "hierarchical->direct": 34,
+        "hierarchical->hierarchical": 23,
+        "hierarchical->sql": 14,
+        "hierarchical->vector": 9,
+        "sql->direct": 25,
+        "sql->hierarchical": 5,
+        "sql->sql": 41,
+        "sql->vector": 9,
+        "vector->direct": 38,
+        "vector->sql": 38,
+        "vector->vector": 4
+      },
+      "ece_10_bin": 0.318375,
+      "macro_f1": 0.27757922109904826,
+      "mean_confidence": 0.6034166666666667,
+      "mean_normalized_route_cost": 0.23614583333333333,
+      "mean_router_latency_ms": 0.0089967125,
+      "negative_log_likelihood": 1.9364759136350833,
+      "p95_router_latency_ms": 0.013167,
+      "reliability_bins": [
+        {
+          "accuracy": 0.17560975609756097,
+          "confidence": 0.52,
+          "count": 205,
+          "lower": 0.5,
+          "upper": 0.6
+        },
+        {
+          "accuracy": 0.345679012345679,
+          "confidence": 0.65,
+          "count": 243,
+          "lower": 0.6,
+          "upper": 0.7
+        },
+        {
+          "accuracy": 0.5161290322580645,
+          "confidence": 0.78,
+          "count": 31,
+          "lower": 0.7,
+          "upper": 0.8
+        },
+        {
+          "accuracy": 1,
+          "confidence": 0.91,
+          "count": 1,
+          "lower": 0.9,
+          "upper": 1.0
+        }
+      ],
+      "total_router_cost_usd": 0.0
+    },
+    "learned": {
+      "accuracy": 0.9416666666666667,
+      "brier_score": 0.07067190745222338,
+      "confusion": {
+        "direct->direct": 73,
+        "direct->full_text": 3,
+        "direct->graph": 2,
+        "direct->sql": 2,
+        "full_text->full_text": 80,
+        "graph->direct": 12,
+        "graph->graph": 68,
+        "hierarchical->direct": 9,
+        "hierarchical->hierarchical": 71,
+        "sql->sql": 80,
+        "vector->vector": 80
+      },
+      "ece_10_bin": 0.028732215836686212,
+      "macro_f1": 0.9425656484070588,
+      "mean_confidence": 0.9281525618065702,
+      "mean_normalized_route_cost": 0.3165625,
+      "mean_router_latency_ms": 0.14585799375,
+      "negative_log_likelihood": 0.13289665472516285,
+      "p95_router_latency_ms": 0.191167,
+      "reliability_bins": [
+        {
+          "accuracy": 0.4,
+          "confidence": 0.3599421301606347,
+          "count": 5,
+          "lower": 0.3,
+          "upper": 0.4
+        },
+        {
+          "accuracy": 0.36363636363636365,
+          "confidence": 0.460566062253522,
+          "count": 11,
+          "lower": 0.4,
+          "upper": 0.5
+        },
+        {
+          "accuracy": 0.3,
+          "confidence": 0.558611994959281,
+          "count": 10,
+          "lower": 0.5,
+          "upper": 0.6
+        },
+        {
+          "accuracy": 0.7142857142857143,
+          "confidence": 0.6583200230668322,
+          "count": 14,
+          "lower": 0.6,
+          "upper": 0.7
+        },
+        {
+          "accuracy": 0.8461538461538461,
+          "confidence": 0.7622779922524837,
+          "count": 26,
+          "lower": 0.7,
+          "upper": 0.8
+        },
+        {
+          "accuracy": 0.9393939393939394,
+          "confidence": 0.8551468548857524,
+          "count": 33,
+          "lower": 0.8,
+          "upper": 0.9
+        },
+        {
+          "accuracy": 0.9973753280839895,
+          "confidence": 0.9863664515728057,
+          "count": 381,
+          "lower": 0.9,
+          "upper": 1.0
+        }
+      ],
+      "total_router_cost_usd": 0.0
+    },
+    "prompted_language_model": {
+      "accuracy": 0.6354166666666666,
+      "brier_score": 0.5994637730693861,
+      "confusion": {
+        "direct->direct": 5,
+        "direct->full_text": 6,
+        "direct->hierarchical": 5,
+        "direct->invalid": 7,
+        "direct->sql": 16,
+        "direct->vector": 41,
+        "full_text->full_text": 80,
+        "graph->full_text": 10,
+        "graph->graph": 70,
+        "hierarchical->full_text": 19,
+        "hierarchical->graph": 10,
+        "hierarchical->hierarchical": 23,
+        "hierarchical->sql": 28,
+        "sql->graph": 1,
+        "sql->sql": 78,
+        "sql->vector": 1,
+        "vector->full_text": 31,
+        "vector->vector": 49
+      },
+      "ece_10_bin": 0.2666618287696359,
+      "macro_f1": 0.5777465744730202,
+      "mean_confidence": 0.8947270745316251,
+      "mean_normalized_route_cost": 0.35031249999999997,
+      "mean_router_latency_ms": 446.1694632836952,
+      "negative_log_likelihood": 1.42679381504327,
+      "p95_router_latency_ms": 453.45693750035326,
+      "reliability_bins": [
+        {
+          "accuracy": 0,
+          "confidence": 0.16666666666666666,
+          "count": 7,
+          "lower": 0.1,
+          "upper": 0.2
+        },
+        {
+          "accuracy": 0.8,
+          "confidence": 0.4471317965754843,
+          "count": 5,
+          "lower": 0.4,
+          "upper": 0.5
+        },
+        {
+          "accuracy": 0.1111111111111111,
+          "confidence": 0.5713939240075504,
+          "count": 9,
+          "lower": 0.5,
+          "upper": 0.6
+        },
+        {
+          "accuracy": 0.24242424242424243,
+          "confidence": 0.6561595593582891,
+          "count": 33,
+          "lower": 0.6,
+          "upper": 0.7
+        },
+        {
+          "accuracy": 0.29545454545454547,
+          "confidence": 0.7448213941092447,
+          "count": 44,
+          "lower": 0.7,
+          "upper": 0.8
+        },
+        {
+          "accuracy": 0.3793103448275862,
+          "confidence": 0.8582208338658793,
+          "count": 58,
+          "lower": 0.8,
+          "upper": 0.9
+        },
+        {
+          "accuracy": 0.7932098765432098,
+          "confidence": 0.9775367581657923,
+          "count": 324,
+          "lower": 0.9,
+          "upper": 1.0
+        }
+      ],
+      "total_router_cost_usd": 0.0
+    }
+  },
+  "schema_version": 1
+}

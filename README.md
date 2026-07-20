@@ -21,7 +21,8 @@ question -> decompose -> route -> compile -> execute -> verify -> repair -> answ
 ## Implemented system
 
 - Six routes: read-only SQL, graph traversal, semantic retrieval, full-text retrieval, hierarchical XML, and direct response
-- Auditable offline planner plus an optional structured LLM planner with validated JSON output and automatic fallback
+- Trained, temperature-calibrated router with stable hashed word/character features and a reproducible packaged model
+- Auditable heuristic baseline plus an optional structured LLM planner with validated JSON output and automatic fallback
 - Multi-step question decomposition
 - Per-step confidence, estimated cost, rationale, and fallback strategy
 - Execution-guided fallback when a route errors or returns no result
@@ -31,9 +32,10 @@ question -> decompose -> route -> compile -> execute -> verify -> repair -> answ
 - Adapter for the executable JAR produced by the original XQuery processor
 - JSON CLI, dependency-free HTTP API, health check, and Prometheus metrics
 - Packaged demo data that is materialized without overwriting user changes
-- A 26-case routing benchmark and CI across Python 3.11–3.13, wheel builds, container builds, and container smoke tests
+- Frozen 1,800-question research dataset, a 480-question held-out comparison, and a smaller 26-case end-to-end execution benchmark
+- CI across Python 3.11–3.13, research artifact regeneration, wheel/container builds, production services, and the original XQuery engine
 
-The default profile is self-contained and dependency-free. The production profile switches structured and graph execution to PostgreSQL and Neo4j while keeping the same planner, evidence, repair, and verification contracts.
+The learned router is the dependency-free default. The production profile switches structured and graph execution to PostgreSQL and Neo4j while keeping the same planner, evidence, repair, and verification contracts. `--planner heuristic` and `--planner llm` select the comparison planners.
 
 ## Quick start
 
@@ -49,11 +51,21 @@ vaqp query "Which model was produced by pipeline-rag-eval?"
 vaqp query "Count evaluation runs by benchmark and then find the guide for grounding recovery"
 ```
 
-Run the evaluation:
+Run the end-to-end smoke evaluation:
 
 ```bash
 PYTHONPATH=src python evaluation/run.py
 ```
+
+Reproduce the trained router and controlled research comparison:
+
+```bash
+make research-data
+make train-router
+make compare-routers
+```
+
+The frozen held-out result is 94.2% learned-router accuracy with 0.029 expected calibration error, compared with 28.5% for the heuristic and 63.5% for a six-shot Qwen2.5-1.5B-Instruct router. See [docs/research.md](docs/research.md) for the full accuracy–latency–cost table, confidence calibration, paired confidence intervals, significance tests, and limitations.
 
 Run the API:
 
@@ -77,6 +89,14 @@ vaqp --planner llm query "Which model depends on dataset-support-v2 and what gro
 ```
 
 Provider-generated SQL still passes through the connector's read-only enforcement.
+
+To rerun the committed local prompted-model baseline rather than using an API:
+
+```bash
+python -m pip install -e '.[research]'
+PYTHONPATH=src python evaluation/run_llm_baseline.py \
+  --backend transformers --model Qwen/Qwen2.5-1.5B-Instruct --batch-size 12
+```
 
 ## Containers
 
@@ -114,9 +134,9 @@ See [docs/architecture.md](docs/architecture.md) for component boundaries, verif
 
 ## Evaluation
 
-`evaluation/questions.jsonl` covers all six strategies with 26 representative prompts. `evaluation/run.py` reports routing accuracy, verification pass rate, and mean end-to-end latency, and accepts minimum thresholds for CI. It remains a routing/system benchmark—not evidence of general model quality.
+`evaluation/questions.jsonl` covers all six strategies with 26 executable prompts. The research protocol separately freezes 1,080 training, 240 validation, and 480 held-out routing questions. Templates do not cross splits, and SHA-256 hashes protect every split.
 
-See [docs/evaluation.md](docs/evaluation.md) for the measured v1.0 baseline, coverage boundaries, and instructions for adding a research-grade dataset.
+See [docs/evaluation.md](docs/evaluation.md) for system validation and [docs/research.md](docs/research.md) for the router experiment.
 
 The bundled AI-reliability fixture is deliberately small and generated, so the repository never presents invented scores as public benchmark results. Its entities and evaluation dimensions follow public-system patterns documented in [docs/dataset.md](docs/dataset.md), with a clear path for importing held-out benchmark data.
 

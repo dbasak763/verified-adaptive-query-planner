@@ -1,0 +1,480 @@
+{"expected_strategy": "hierarchical", "id": "test-hierarchical-0072", "question": "Inspect hierarchical model assets targeting tensorrt10 in the quality gate", "split": "test", "template_id": "test-hierarchical-5"}
+{"expected_strategy": "vector", "id": "test-vector-0055", "question": "Find conceptually relevant recovery notes for judge disagreement for the research report", "split": "test", "template_id": "test-vector-4"}
+{"expected_strategy": "vector", "id": "test-vector-0070", "question": "What guidance addresses cost optimization during evaluation triage", "split": "test", "template_id": "test-vector-2"}
+{"expected_strategy": "sql", "id": "test-sql-0080", "question": "Compute a grouped token cost summary for the current experiment", "split": "test", "template_id": "test-sql-4"}
+{"expected_strategy": "sql", "id": "test-sql-0029", "question": "Compute a grouped citation precision summary during release review", "split": "test", "template_id": "test-sql-4"}
+{"expected_strategy": "direct", "id": "test-direct-0056", "question": "Briefly teach me about precision and recall for the held-out study", "split": "test", "template_id": "test-direct-1"}
+{"expected_strategy": "sql", "id": "test-sql-0053", "question": "Contrast evaluation suite groups on groundedness during release review", "split": "test", "template_id": "test-sql-3"}
+{"expected_strategy": "vector", "id": "test-vector-0044", "question": "What guidance addresses judge disagreement for the latest benchmark cycle", "split": "test", "template_id": "test-vector-2"}
+{"expected_strategy": "sql", "id": "test-sql-0028", "question": "Contrast benchmark groups on token cost during evaluation triage", "split": "test", "template_id": "test-sql-3"}
+{"expected_strategy": "full_text", "id": "test-full_text-0021", "question": "Locate CITE-308 as a literal token for release candidate 12", "split": "test", "template_id": "test-full_text-1"}
+{"expected_strategy": "graph", "id": "test-graph-0053", "question": "Follow dependencies surrounding model-router-v1 in the quality gate", "split": "test", "template_id": "test-graph-5"}
+{"expected_strategy": "hierarchical", "id": "test-hierarchical-0005", "question": "Inspect hierarchical model assets targeting python311 in the quality gate", "split": "test", "template_id": "test-hierarchical-5"}
+{"expected_strategy": "graph", "id": "test-graph-0018", "question": "Map the lineage neighborhood of model-router-v1 during release review", "split": "test", "template_id": "test-graph-3"}
+{"expected_strategy": "hierarchical", "id": "test-hierarchical-0063", "question": "Inspect hierarchical model assets targeting cpu-avx2 for the research report", "split": "test", "template_id": "test-hierarchical-5"}
+{"expected_strategy": "full_text", "id": "test-full_text-0080", "question": "Locate DRIFT-204 as a literal token in the offline evaluation lab", "split": "test", "template_id": "test-full_text-1"}
+{"expected_strategy": "vector", "id": "test-vector-0066", "question": "Surface meaningfully related material on grounding recovery for the held-out study", "split": "test", "template_id": "test-vector-1"}
+{"expected_strategy": "sql", "id": "test-sql-0050", "question": "Order judge model by its token cost result for the latest benchmark cycle", "split": "test", "template_id": "test-sql-5"}
+{"expected_strategy": "sql", "id": "test-sql-0052", "question": "Tabulate run totals for each judge model in the reproducibility audit", "split": "test", "template_id": "test-sql-2"}
+{"expected_strategy": "hierarchical", "id": "test-hierarchical-0018", "question": "Read nested deployment metadata for python311 in the reproducibility audit", "split": "test", "template_id": "test-hierarchical-3"}
+{"expected_strategy": "sql", "id": "test-sql-0047", "question": "Tabulate run totals for each benchmark during release review", "split": "test", "template_id": "test-sql-2"}
+{"expected_strategy": "graph", "id": "test-graph-0041", "question": "Walk the provenance chain beginning with embedder-e5-small for the held-out study", "split": "test", "template_id": "test-graph-1"}
+{"expected_strategy": "direct", "id": "test-direct-0007", "question": "Using general knowledge, explain temperature scaling for the research report", "split": "test", "template_id": "test-direct-2"}
+{"expected_strategy": "graph", "id": "test-graph-0039", "question": "Where does report-release-12 come from and what uses it for the current experiment", "split": "test", "template_id": "test-graph-4"}
+{"expected_strategy": "hierarchical", "id": "test-hierarchical-0007", "question": "Select safetensors records from the artifact tree during release review", "split": "test", "template_id": "test-hierarchical-2"}
+{"expected_strategy": "vector", "id": "test-vector-0013", "question": "Retrieve the closest evaluation narrative to judge disagreement during release review", "split": "test", "template_id": "test-vector-3"}
+{"expected_strategy": "sql", "id": "test-sql-0042", "question": "Tabulate run totals for each model family in the offline evaluation lab", "split": "test", "template_id": "test-sql-2"}
+{"expected_strategy": "vector", "id": "test-vector-0034", "question": "Surface meaningfully related material on embedding drift for the nightly regression", "split": "test", "template_id": "test-vector-1"}
+{"expected_strategy": "vector", "id": "test-vector-0035", "question": "What guidance addresses judge disagreement for release candidate 12", "split": "test", "template_id": "test-vector-2"}
+{"expected_strategy": "sql", "id": "test-sql-0023", "question": "Contrast model family groups on judge agreement in the reproducibility audit", "split": "test", "template_id": "test-sql-3"}
+{"expected_strategy": "vector", "id": "test-vector-0004", "question": "Find conceptually relevant recovery notes for citation regression for release candidate 12", "split": "test", "template_id": "test-vector-4"}
+{"expected_strategy": "full_text", "id": "test-full_text-0064", "question": "Locate JUDGE-042 as a literal token before model promotion", "split": "test", "template_id": "test-full_text-1"}
+{"expected_strategy": "sql", "id": "test-sql-0060", "question": "Give me the mean judge agreement split across benchmark for the current experiment", "split": "test", "template_id": "test-sql-1"}
+{"expected_strategy": "vector", "id": "test-vector-0057", "question": "What guidance addresses embedding drift before model promotion", "split": "test", "template_id": "test-vector-2"}
+{"expected_strategy": "direct", "id": "test-direct-0054", "question": "Help me understand McNemar's test before model promotion", "split": "test", "template_id": "test-direct-4"}
+{"expected_strategy": "vector", "id": "test-vector-0007", "question": "What guidance addresses embedding drift in the quality gate", "split": "test", "template_id": "test-vector-2"}
+{"expected_strategy": "hierarchical", "id": "test-hierarchical-0022", "question": "Read nested deployment metadata for cuda12 for the current experiment", "split": "test", "template_id": "test-hierarchical-3"}
+{"expected_strategy": "vector", "id": "test-vector-0018", "question": "Retrieve the closest evaluation narrative to embedding drift for the latest benchmark cycle", "split": "test", "template_id": "test-vector-3"}
+{"expected_strategy": "hierarchical", "id": "test-hierarchical-0033", "question": "Select tensorrt records from the artifact tree in the offline evaluation lab", "split": "test", "template_id": "test-hierarchical-2"}
+{"expected_strategy": "vector", "id": "test-vector-0008", "question": "Retrieve the closest evaluation narrative to index rollback for release candidate 12", "split": "test", "template_id": "test-vector-3"}
+{"expected_strategy": "vector", "id": "test-vector-0029", "question": "Which guidance document discusses judge disagreement for the latest benchmark cycle", "split": "test", "template_id": "test-vector-5"}
+{"expected_strategy": "direct", "id": "test-direct-0058", "question": "Give an overview of retrieval augmented generation in the reproducibility audit", "split": "test", "template_id": "test-direct-3"}
+{"expected_strategy": "full_text", "id": "test-full_text-0017", "question": "Return the record that mentions DRIFT-204 in the quality gate", "split": "test", "template_id": "test-full_text-2"}
+{"expected_strategy": "graph", "id": "test-graph-0015", "question": "Follow dependencies surrounding pipeline-rag-eval in the quality gate", "split": "test", "template_id": "test-graph-5"}
+{"expected_strategy": "vector", "id": "test-vector-0078", "question": "Retrieve the closest evaluation narrative to judge disagreement for the current experiment", "split": "test", "template_id": "test-vector-3"}
+{"expected_strategy": "graph", "id": "test-graph-0002", "question": "Reveal everything that consumes embedder-e5-small during release review", "split": "test", "template_id": "test-graph-2"}
+{"expected_strategy": "vector", "id": "test-vector-0079", "question": "Find conceptually relevant recovery notes for grounding recovery for release candidate 12", "split": "test", "template_id": "test-vector-4"}
+{"expected_strategy": "direct", "id": "test-direct-0012", "question": "Using general knowledge, explain Brier score for the nightly regression", "split": "test", "template_id": "test-direct-2"}
+{"expected_strategy": "hierarchical", "id": "test-hierarchical-0013", "question": "Read nested deployment metadata for tensorrt10 during evaluation triage", "split": "test", "template_id": "test-hierarchical-3"}
+{"expected_strategy": "vector", "id": "test-vector-0015", "question": "Which guidance document discusses index rollback for the held-out study", "split": "test", "template_id": "test-vector-5"}
+{"expected_strategy": "sql", "id": "test-sql-0016", "question": "Give me the mean answer correctness split across release for release candidate 12", "split": "test", "template_id": "test-sql-1"}
+{"expected_strategy": "hierarchical", "id": "test-hierarchical-0047", "question": "Read nested deployment metadata for onnxruntime for the held-out study", "split": "test", "template_id": "test-hierarchical-3"}
+{"expected_strategy": "graph", "id": "test-graph-0008", "question": "Map the lineage neighborhood of model-router-v1 before model promotion", "split": "test", "template_id": "test-graph-3"}
+{"expected_strategy": "full_text", "id": "test-full_text-0076", "question": "Return the record that mentions EVAL-217 for the research report", "split": "test", "template_id": "test-full_text-2"}
+{"expected_strategy": "hierarchical", "id": "test-hierarchical-0014", "question": "Which registered binaries have onnx packaging for release candidate 12", "split": "test", "template_id": "test-hierarchical-4"}
+{"expected_strategy": "graph", "id": "test-graph-0074", "question": "Reveal everything that consumes report-release-12 for the held-out study", "split": "test", "template_id": "test-graph-2"}
+{"expected_strategy": "full_text", "id": "test-full_text-0012", "question": "Return the record that mentions JUDGE-042 during release review", "split": "test", "template_id": "test-full_text-2"}
+{"expected_strategy": "direct", "id": "test-direct-0052", "question": "Using general knowledge, explain cosine similarity for the held-out study", "split": "test", "template_id": "test-direct-2"}
+{"expected_strategy": "sql", "id": "test-sql-0033", "question": "Contrast model family groups on token cost for the current experiment", "split": "test", "template_id": "test-sql-3"}
+{"expected_strategy": "direct", "id": "test-direct-0051", "question": "Briefly teach me about training during evaluation triage", "split": "test", "template_id": "test-direct-1"}
+{"expected_strategy": "graph", "id": "test-graph-0027", "question": "Reveal everything that consumes suite-grounding in the offline evaluation lab", "split": "test", "template_id": "test-graph-2"}
+{"expected_strategy": "direct", "id": "test-direct-0031", "question": "Briefly teach me about hash joins during evaluation triage", "split": "test", "template_id": "test-direct-1"}
+{"expected_strategy": "hierarchical", "id": "test-hierarchical-0012", "question": "Select openvino records from the artifact tree before model promotion", "split": "test", "template_id": "test-hierarchical-2"}
+{"expected_strategy": "vector", "id": "test-vector-0069", "question": "Surface meaningfully related material on citation regression for the held-out study", "split": "test", "template_id": "test-vector-1"}
+{"expected_strategy": "full_text", "id": "test-full_text-0045", "question": "Return the record that mentions COST-511 for the research report", "split": "test", "template_id": "test-full_text-2"}
+{"expected_strategy": "graph", "id": "test-graph-0054", "question": "Walk the provenance chain beginning with dataset-support-v2 for the current experiment", "split": "test", "template_id": "test-graph-1"}
+{"expected_strategy": "graph", "id": "test-graph-0034", "question": "Where does report-release-12 come from and what uses it before model promotion", "split": "test", "template_id": "test-graph-4"}
+{"expected_strategy": "direct", "id": "test-direct-0001", "question": "Briefly teach me about feature hashing during evaluation triage", "split": "test", "template_id": "test-direct-1"}
+{"expected_strategy": "graph", "id": "test-graph-0021", "question": "Walk the provenance chain beginning with embedder-e5-small for release candidate 12", "split": "test", "template_id": "test-graph-1"}
+{"expected_strategy": "full_text", "id": "test-full_text-0023", "question": "Search verbatim for the words citation manifest in the quality gate", "split": "test", "template_id": "test-full_text-3"}
+{"expected_strategy": "direct", "id": "test-direct-0004", "question": "Help me understand transaction isolation for the current experiment", "split": "test", "template_id": "test-direct-4"}
+{"expected_strategy": "graph", "id": "test-graph-0026", "question": "Walk the provenance chain beginning with suite-grounding for the current experiment", "split": "test", "template_id": "test-graph-1"}
+{"expected_strategy": "full_text", "id": "test-full_text-0014", "question": "Match the literal string deterministic judge input in the offline evaluation lab", "split": "test", "template_id": "test-full_text-4"}
+{"expected_strategy": "vector", "id": "test-vector-0051", "question": "Which guidance document discusses grounding recovery for the research report", "split": "test", "template_id": "test-vector-5"}
+{"expected_strategy": "sql", "id": "test-sql-0067", "question": "Contrast judge model groups on groundedness for release candidate 12", "split": "test", "template_id": "test-sql-3"}
+{"expected_strategy": "direct", "id": "test-direct-0039", "question": "Help me understand validation data for the held-out study", "split": "test", "template_id": "test-direct-4"}
+{"expected_strategy": "full_text", "id": "test-full_text-0004", "question": "Match the literal string ranking disagreement in the offline evaluation lab", "split": "test", "template_id": "test-full_text-4"}
+{"expected_strategy": "hierarchical", "id": "test-hierarchical-0037", "question": "Enumerate tree entries compatible with python311 in the reproducibility audit", "split": "test", "template_id": "test-hierarchical-1"}
+{"expected_strategy": "graph", "id": "test-graph-0062", "question": "Walk the provenance chain beginning with embedder-e5-small for the current experiment", "split": "test", "template_id": "test-graph-1"}
+{"expected_strategy": "hierarchical", "id": "test-hierarchical-0055", "question": "Select torchscript records from the artifact tree for the research report", "split": "test", "template_id": "test-hierarchical-2"}
+{"expected_strategy": "direct", "id": "test-direct-0026", "question": "Briefly teach me about transaction isolation for the latest benchmark cycle", "split": "test", "template_id": "test-direct-1"}
+{"expected_strategy": "vector", "id": "test-vector-0041", "question": "Retrieve the closest evaluation narrative to citation regression in the offline evaluation lab", "split": "test", "template_id": "test-vector-3"}
+{"expected_strategy": "sql", "id": "test-sql-0068", "question": "Order release by its judge agreement result for the current experiment", "split": "test", "template_id": "test-sql-5"}
+{"expected_strategy": "direct", "id": "test-direct-0080", "question": "Briefly teach me about knowledge graphs for the held-out study", "split": "test", "template_id": "test-direct-1"}
+{"expected_strategy": "full_text", "id": "test-full_text-0066", "question": "Match the literal string missing corpus chunk in the reproducibility audit", "split": "test", "template_id": "test-full_text-4"}
+{"expected_strategy": "sql", "id": "test-sql-0015", "question": "Order benchmark by its groundedness result before model promotion", "split": "test", "template_id": "test-sql-5"}
+{"expected_strategy": "graph", "id": "test-graph-0031", "question": "Walk the provenance chain beginning with pipeline-rag-eval before model promotion", "split": "test", "template_id": "test-graph-1"}
+{"expected_strategy": "full_text", "id": "test-full_text-0033", "question": "Match the literal string frozen relevance suite for the research report", "split": "test", "template_id": "test-full_text-4"}
+{"expected_strategy": "graph", "id": "test-graph-0046", "question": "Walk the provenance chain beginning with dataset-support-v2 in the reproducibility audit", "split": "test", "template_id": "test-graph-1"}
+{"expected_strategy": "full_text", "id": "test-full_text-0007", "question": "Return the record that mentions CITE-308 during release review", "split": "test", "template_id": "test-full_text-2"}
+{"expected_strategy": "sql", "id": "test-sql-0004", "question": "Compute a grouped groundedness summary during release review", "split": "test", "template_id": "test-sql-4"}
+{"expected_strategy": "direct", "id": "test-direct-0064", "question": "State the meaning of training for the research report", "split": "test", "template_id": "test-direct-5"}
+{"expected_strategy": "sql", "id": "test-sql-0049", "question": "Compute a grouped citation precision summary for the research report", "split": "test", "template_id": "test-sql-4"}
+{"expected_strategy": "hierarchical", "id": "test-hierarchical-0078", "question": "Inspect hierarchical model assets targeting python311 for the research report", "split": "test", "template_id": "test-hierarchical-5"}
+{"expected_strategy": "sql", "id": "test-sql-0039", "question": "Compute a grouped answer correctness summary in the offline evaluation lab", "split": "test", "template_id": "test-sql-4"}
+{"expected_strategy": "vector", "id": "test-vector-0023", "question": "Retrieve the closest evaluation narrative to grounding recovery for the nightly regression", "split": "test", "template_id": "test-vector-3"}
+{"expected_strategy": "graph", "id": "test-graph-0004", "question": "Where does suite-grounding come from and what uses it for the research report", "split": "test", "template_id": "test-graph-4"}
+{"expected_strategy": "direct", "id": "test-direct-0032", "question": "Using general knowledge, explain gradient descent for the latest benchmark cycle", "split": "test", "template_id": "test-direct-2"}
+{"expected_strategy": "hierarchical", "id": "test-hierarchical-0069", "question": "Enumerate tree entries compatible with python311 for the nightly regression", "split": "test", "template_id": "test-hierarchical-1"}
+{"expected_strategy": "direct", "id": "test-direct-0002", "question": "Using general knowledge, explain Brier score for the latest benchmark cycle", "split": "test", "template_id": "test-direct-2"}
+{"expected_strategy": "hierarchical", "id": "test-hierarchical-0052", "question": "Which registered binaries have openvino packaging for release candidate 12", "split": "test", "template_id": "test-hierarchical-4"}
+{"expected_strategy": "graph", "id": "test-graph-0013", "question": "Map the lineage neighborhood of dataset-support-v2 during release review", "split": "test", "template_id": "test-graph-3"}
+{"expected_strategy": "sql", "id": "test-sql-0061", "question": "Tabulate run totals for each evaluation suite in the quality gate", "split": "test", "template_id": "test-sql-2"}
+{"expected_strategy": "direct", "id": "test-direct-0053", "question": "Give an overview of validation data for the held-out study", "split": "test", "template_id": "test-direct-3"}
+{"expected_strategy": "full_text", "id": "test-full_text-0036", "question": "Return the record that mentions JUDGE-042 in the offline evaluation lab", "split": "test", "template_id": "test-full_text-2"}
+{"expected_strategy": "sql", "id": "test-sql-0048", "question": "Contrast evaluation suite groups on token cost for release candidate 12", "split": "test", "template_id": "test-sql-3"}
+{"expected_strategy": "vector", "id": "test-vector-0046", "question": "Which guidance document discusses citation regression for the current experiment", "split": "test", "template_id": "test-vector-5"}
+{"expected_strategy": "hierarchical", "id": "test-hierarchical-0060", "question": "Select safetensors records from the artifact tree for the research report", "split": "test", "template_id": "test-hierarchical-2"}
+{"expected_strategy": "hierarchical", "id": "test-hierarchical-0071", "question": "Read nested deployment metadata for java17 in the quality gate", "split": "test", "template_id": "test-hierarchical-3"}
+{"expected_strategy": "graph", "id": "test-graph-0001", "question": "Walk the provenance chain beginning with pipeline-rag-eval for the research report", "split": "test", "template_id": "test-graph-1"}
+{"expected_strategy": "hierarchical", "id": "test-hierarchical-0028", "question": "Enumerate tree entries compatible with java17 for the nightly regression", "split": "test", "template_id": "test-hierarchical-1"}
+{"expected_strategy": "direct", "id": "test-direct-0065", "question": "Briefly teach me about regularization for the research report", "split": "test", "template_id": "test-direct-1"}
+{"expected_strategy": "direct", "id": "test-direct-0048", "question": "Give an overview of gradient descent in the offline evaluation lab", "split": "test", "template_id": "test-direct-3"}
+{"expected_strategy": "graph", "id": "test-graph-0070", "question": "Follow dependencies surrounding dataset-support-v2 during release review", "split": "test", "template_id": "test-graph-5"}
+{"expected_strategy": "vector", "id": "test-vector-0017", "question": "What guidance addresses embedding drift in the offline evaluation lab", "split": "test", "template_id": "test-vector-2"}
+{"expected_strategy": "vector", "id": "test-vector-0005", "question": "Which guidance document discusses cost optimization for the latest benchmark cycle", "split": "test", "template_id": "test-vector-5"}
+{"expected_strategy": "graph", "id": "test-graph-0009", "question": "Where does embedder-e5-small come from and what uses it for the current experiment", "split": "test", "template_id": "test-graph-4"}
+{"expected_strategy": "sql", "id": "test-sql-0040", "question": "Order corpus version by its answer correctness result in the reproducibility audit", "split": "test", "template_id": "test-sql-5"}
+{"expected_strategy": "full_text", "id": "test-full_text-0063", "question": "Find an occurrence of JUDGE-042 before model promotion", "split": "test", "template_id": "test-full_text-5"}
+{"expected_strategy": "direct", "id": "test-direct-0025", "question": "State the meaning of evidence grounding for the nightly regression", "split": "test", "template_id": "test-direct-5"}
+{"expected_strategy": "sql", "id": "test-sql-0002", "question": "Tabulate run totals for each release for the held-out study", "split": "test", "template_id": "test-sql-2"}
+{"expected_strategy": "full_text", "id": "test-full_text-0047", "question": "Match the literal string missing corpus chunk during evaluation triage", "split": "test", "template_id": "test-full_text-4"}
+{"expected_strategy": "full_text", "id": "test-full_text-0052", "question": "Match the literal string refreshed index in the quality gate", "split": "test", "template_id": "test-full_text-4"}
+{"expected_strategy": "full_text", "id": "test-full_text-0013", "question": "Search verbatim for the words ranking disagreement in the reproducibility audit", "split": "test", "template_id": "test-full_text-3"}
+{"expected_strategy": "hierarchical", "id": "test-hierarchical-0010", "question": "Inspect hierarchical model assets targeting tensorrt10 in the offline evaluation lab", "split": "test", "template_id": "test-hierarchical-5"}
+{"expected_strategy": "hierarchical", "id": "test-hierarchical-0051", "question": "Read nested deployment metadata for java17 for the nightly regression", "split": "test", "template_id": "test-hierarchical-3"}
+{"expected_strategy": "graph", "id": "test-graph-0033", "question": "Map the lineage neighborhood of report-release-12 for the latest benchmark cycle", "split": "test", "template_id": "test-graph-3"}
+{"expected_strategy": "hierarchical", "id": "test-hierarchical-0048", "question": "Which registered binaries have safetensors packaging during release review", "split": "test", "template_id": "test-hierarchical-4"}
+{"expected_strategy": "full_text", "id": "test-full_text-0075", "question": "Locate DRIFT-204 as a literal token for the held-out study", "split": "test", "template_id": "test-full_text-1"}
+{"expected_strategy": "vector", "id": "test-vector-0009", "question": "Find conceptually relevant recovery notes for embedding drift for the held-out study", "split": "test", "template_id": "test-vector-4"}
+{"expected_strategy": "sql", "id": "test-sql-0027", "question": "Tabulate run totals for each evaluation suite for release candidate 12", "split": "test", "template_id": "test-sql-2"}
+{"expected_strategy": "sql", "id": "test-sql-0003", "question": "Contrast judge model groups on answer correctness for the research report", "split": "test", "template_id": "test-sql-3"}
+{"expected_strategy": "full_text", "id": "test-full_text-0078", "question": "Match the literal string deterministic judge input in the reproducibility audit", "split": "test", "template_id": "test-full_text-4"}
+{"expected_strategy": "full_text", "id": "test-full_text-0059", "question": "Find an occurrence of JUDGE-042 for the nightly regression", "split": "test", "template_id": "test-full_text-5"}
+{"expected_strategy": "full_text", "id": "test-full_text-0068", "question": "Locate INDEX-119 as a literal token for the held-out study", "split": "test", "template_id": "test-full_text-1"}
+{"expected_strategy": "sql", "id": "test-sql-0059", "question": "Order benchmark by its groundedness result in the quality gate", "split": "test", "template_id": "test-sql-5"}
+{"expected_strategy": "full_text", "id": "test-full_text-0027", "question": "Return the record that mentions DRIFT-204 in the offline evaluation lab", "split": "test", "template_id": "test-full_text-2"}
+{"expected_strategy": "graph", "id": "test-graph-0060", "question": "Where does suite-grounding come from and what uses it during release review", "split": "test", "template_id": "test-graph-4"}
+{"expected_strategy": "vector", "id": "test-vector-0019", "question": "Find conceptually relevant recovery notes for embedding drift before model promotion", "split": "test", "template_id": "test-vector-4"}
+{"expected_strategy": "vector", "id": "test-vector-0027", "question": "What guidance addresses embedding drift for the latest benchmark cycle", "split": "test", "template_id": "test-vector-2"}
+{"expected_strategy": "hierarchical", "id": "test-hierarchical-0061", "question": "Read nested deployment metadata for cuda12 in the reproducibility audit", "split": "test", "template_id": "test-hierarchical-3"}
+{"expected_strategy": "hierarchical", "id": "test-hierarchical-0049", "question": "Inspect hierarchical model assets targeting cuda12 for the current experiment", "split": "test", "template_id": "test-hierarchical-5"}
+{"expected_strategy": "hierarchical", "id": "test-hierarchical-0053", "question": "Inspect hierarchical model assets targeting java17 in the offline evaluation lab", "split": "test", "template_id": "test-hierarchical-5"}
+{"expected_strategy": "hierarchical", "id": "test-hierarchical-0008", "question": "Read nested deployment metadata for onnxruntime in the reproducibility audit", "split": "test", "template_id": "test-hierarchical-3"}
+{"expected_strategy": "hierarchical", "id": "test-hierarchical-0041", "question": "Enumerate tree entries compatible with cuda12 in the reproducibility audit", "split": "test", "template_id": "test-hierarchical-1"}
+{"expected_strategy": "full_text", "id": "test-full_text-0037", "question": "Search verbatim for the words missing corpus chunk for the latest benchmark cycle", "split": "test", "template_id": "test-full_text-3"}
+{"expected_strategy": "vector", "id": "test-vector-0042", "question": "Find conceptually relevant recovery notes for embedding drift for the current experiment", "split": "test", "template_id": "test-vector-4"}
+{"expected_strategy": "sql", "id": "test-sql-0024", "question": "Compute a grouped judge agreement summary during release review", "split": "test", "template_id": "test-sql-4"}
+{"expected_strategy": "sql", "id": "test-sql-0070", "question": "Contrast judge model groups on answer correctness during release review", "split": "test", "template_id": "test-sql-3"}
+{"expected_strategy": "graph", "id": "test-graph-0044", "question": "Where does dataset-support-v2 come from and what uses it in the offline evaluation lab", "split": "test", "template_id": "test-graph-4"}
+{"expected_strategy": "sql", "id": "test-sql-0005", "question": "Order model family by its token cost result for the current experiment", "split": "test", "template_id": "test-sql-5"}
+{"expected_strategy": "graph", "id": "test-graph-0028", "question": "Map the lineage neighborhood of report-release-12 in the quality gate", "split": "test", "template_id": "test-graph-3"}
+{"expected_strategy": "graph", "id": "test-graph-0043", "question": "Map the lineage neighborhood of dataset-support-v2 in the reproducibility audit", "split": "test", "template_id": "test-graph-3"}
+{"expected_strategy": "graph", "id": "test-graph-0058", "question": "Reveal everything that consumes model-router-v1 in the offline evaluation lab", "split": "test", "template_id": "test-graph-2"}
+{"expected_strategy": "direct", "id": "test-direct-0024", "question": "Help me understand expected calibration error during evaluation triage", "split": "test", "template_id": "test-direct-4"}
+{"expected_strategy": "hierarchical", "id": "test-hierarchical-0065", "question": "Select gguf records from the artifact tree in the quality gate", "split": "test", "template_id": "test-hierarchical-2"}
+{"expected_strategy": "sql", "id": "test-sql-0014", "question": "Compute a grouped answer correctness summary for the research report", "split": "test", "template_id": "test-sql-4"}
+{"expected_strategy": "hierarchical", "id": "test-hierarchical-0068", "question": "Inspect hierarchical model assets targeting python311 in the reproducibility audit", "split": "test", "template_id": "test-hierarchical-5"}
+{"expected_strategy": "graph", "id": "test-graph-0005", "question": "Follow dependencies surrounding dataset-support-v2 for the current experiment", "split": "test", "template_id": "test-graph-5"}
+{"expected_strategy": "sql", "id": "test-sql-0063", "question": "Compute a grouped groundedness summary in the offline evaluation lab", "split": "test", "template_id": "test-sql-4"}
+{"expected_strategy": "direct", "id": "test-direct-0041", "question": "Briefly teach me about classification in the offline evaluation lab", "split": "test", "template_id": "test-direct-1"}
+{"expected_strategy": "full_text", "id": "test-full_text-0006", "question": "Locate COST-511 as a literal token during evaluation triage", "split": "test", "template_id": "test-full_text-1"}
+{"expected_strategy": "hierarchical", "id": "test-hierarchical-0025", "question": "Enumerate tree entries compatible with java17 before model promotion", "split": "test", "template_id": "test-hierarchical-1"}
+{"expected_strategy": "hierarchical", "id": "test-hierarchical-0009", "question": "Which registered binaries have torchscript packaging before model promotion", "split": "test", "template_id": "test-hierarchical-4"}
+{"expected_strategy": "sql", "id": "test-sql-0077", "question": "Give me the mean answer correctness split across judge model for the current experiment", "split": "test", "template_id": "test-sql-1"}
+{"expected_strategy": "full_text", "id": "test-full_text-0072", "question": "Return the record that mentions JUDGE-042 during evaluation triage", "split": "test", "template_id": "test-full_text-2"}
+{"expected_strategy": "graph", "id": "test-graph-0036", "question": "Walk the provenance chain beginning with dataset-support-v2 in the quality gate", "split": "test", "template_id": "test-graph-1"}
+{"expected_strategy": "vector", "id": "test-vector-0011", "question": "Surface meaningfully related material on embedding drift for release candidate 12", "split": "test", "template_id": "test-vector-1"}
+{"expected_strategy": "full_text", "id": "test-full_text-0069", "question": "Search verbatim for the words deterministic judge input in the reproducibility audit", "split": "test", "template_id": "test-full_text-3"}
+{"expected_strategy": "graph", "id": "test-graph-0047", "question": "Reveal everything that consumes report-release-12 for the research report", "split": "test", "template_id": "test-graph-2"}
+{"expected_strategy": "direct", "id": "test-direct-0040", "question": "State the meaning of feature hashing in the reproducibility audit", "split": "test", "template_id": "test-direct-5"}
+{"expected_strategy": "graph", "id": "test-graph-0029", "question": "Where does pipeline-rag-eval come from and what uses it before model promotion", "split": "test", "template_id": "test-graph-4"}
+{"expected_strategy": "direct", "id": "test-direct-0045", "question": "State the meaning of statistical significance for the research report", "split": "test", "template_id": "test-direct-5"}
+{"expected_strategy": "direct", "id": "test-direct-0030", "question": "State the meaning of McNemar's test in the offline evaluation lab", "split": "test", "template_id": "test-direct-5"}
+{"expected_strategy": "hierarchical", "id": "test-hierarchical-0080", "question": "Select safetensors records from the artifact tree for the current experiment", "split": "test", "template_id": "test-hierarchical-2"}
+{"expected_strategy": "graph", "id": "test-graph-0073", "question": "Walk the provenance chain beginning with report-release-12 in the reproducibility audit", "split": "test", "template_id": "test-graph-1"}
+{"expected_strategy": "hierarchical", "id": "test-hierarchical-0016", "question": "Enumerate tree entries compatible with cpu-avx2 before model promotion", "split": "test", "template_id": "test-hierarchical-1"}
+{"expected_strategy": "vector", "id": "test-vector-0001", "question": "Surface meaningfully related material on judge disagreement for the research report", "split": "test", "template_id": "test-vector-1"}
+{"expected_strategy": "direct", "id": "test-direct-0028", "question": "Give an overview of temperature scaling for the current experiment", "split": "test", "template_id": "test-direct-3"}
+{"expected_strategy": "hierarchical", "id": "test-hierarchical-0073", "question": "Enumerate tree entries compatible with python311 during evaluation triage", "split": "test", "template_id": "test-hierarchical-1"}
+{"expected_strategy": "sql", "id": "test-sql-0038", "question": "Contrast benchmark groups on judge agreement for release candidate 12", "split": "test", "template_id": "test-sql-3"}
+{"expected_strategy": "graph", "id": "test-graph-0075", "question": "Where does model-router-v1 come from and what uses it for the held-out study", "split": "test", "template_id": "test-graph-4"}
+{"expected_strategy": "direct", "id": "test-direct-0059", "question": "State the meaning of confidence calibration for the held-out study", "split": "test", "template_id": "test-direct-5"}
+{"expected_strategy": "hierarchical", "id": "test-hierarchical-0050", "question": "Enumerate tree entries compatible with tensorrt10 during release review", "split": "test", "template_id": "test-hierarchical-1"}
+{"expected_strategy": "hierarchical", "id": "test-hierarchical-0046", "question": "Select tensorrt records from the artifact tree during release review", "split": "test", "template_id": "test-hierarchical-2"}
+{"expected_strategy": "sql", "id": "test-sql-0074", "question": "Contrast model family groups on faithfulness for the research report", "split": "test", "template_id": "test-sql-3"}
+{"expected_strategy": "sql", "id": "test-sql-0064", "question": "Order corpus version by its groundedness result during evaluation triage", "split": "test", "template_id": "test-sql-5"}
+{"expected_strategy": "direct", "id": "test-direct-0074", "question": "State the meaning of precision and recall for release candidate 12", "split": "test", "template_id": "test-direct-5"}
+{"expected_strategy": "graph", "id": "test-graph-0032", "question": "Reveal everything that consumes report-release-12 in the reproducibility audit", "split": "test", "template_id": "test-graph-2"}
+{"expected_strategy": "full_text", "id": "test-full_text-0056", "question": "Locate DRIFT-204 as a literal token before model promotion", "split": "test", "template_id": "test-full_text-1"}
+{"expected_strategy": "vector", "id": "test-vector-0020", "question": "Which guidance document discusses grounding recovery for the latest benchmark cycle", "split": "test", "template_id": "test-vector-5"}
+{"expected_strategy": "sql", "id": "test-sql-0046", "question": "Give me the mean citation precision split across judge model for the research report", "split": "test", "template_id": "test-sql-1"}
+{"expected_strategy": "direct", "id": "test-direct-0044", "question": "Help me understand semantic search for release candidate 12", "split": "test", "template_id": "test-direct-4"}
+{"expected_strategy": "direct", "id": "test-direct-0003", "question": "Give an overview of database indexes for release candidate 12", "split": "test", "template_id": "test-direct-3"}
+{"expected_strategy": "direct", "id": "test-direct-0066", "question": "Using general knowledge, explain retrieval augmented generation in the quality gate", "split": "test", "template_id": "test-direct-2"}
+{"expected_strategy": "direct", "id": "test-direct-0016", "question": "Briefly teach me about evidence grounding for the nightly regression", "split": "test", "template_id": "test-direct-1"}
+{"expected_strategy": "full_text", "id": "test-full_text-0060", "question": "Locate CITE-308 as a literal token in the reproducibility audit", "split": "test", "template_id": "test-full_text-1"}
+{"expected_strategy": "vector", "id": "test-vector-0080", "question": "Which guidance document discusses index rollback in the offline evaluation lab", "split": "test", "template_id": "test-vector-5"}
+{"expected_strategy": "direct", "id": "test-direct-0063", "question": "Help me understand model evaluation for release candidate 12", "split": "test", "template_id": "test-direct-4"}
+{"expected_strategy": "graph", "id": "test-graph-0051", "question": "Map the lineage neighborhood of report-release-12 in the offline evaluation lab", "split": "test", "template_id": "test-graph-3"}
+{"expected_strategy": "full_text", "id": "test-full_text-0044", "question": "Locate CITE-308 as a literal token for the research report", "split": "test", "template_id": "test-full_text-1"}
+{"expected_strategy": "vector", "id": "test-vector-0064", "question": "Find conceptually relevant recovery notes for judge disagreement during evaluation triage", "split": "test", "template_id": "test-vector-4"}
+{"expected_strategy": "direct", "id": "test-direct-0014", "question": "Help me understand regularization during release review", "split": "test", "template_id": "test-direct-4"}
+{"expected_strategy": "sql", "id": "test-sql-0056", "question": "Tabulate run totals for each release for the current experiment", "split": "test", "template_id": "test-sql-2"}
+{"expected_strategy": "hierarchical", "id": "test-hierarchical-0038", "question": "Select gguf records from the artifact tree in the reproducibility audit", "split": "test", "template_id": "test-hierarchical-2"}
+{"expected_strategy": "full_text", "id": "test-full_text-0062", "question": "Match the literal string citation manifest for release candidate 12", "split": "test", "template_id": "test-full_text-4"}
+{"expected_strategy": "graph", "id": "test-graph-0024", "question": "Where does embedder-e5-small come from and what uses it for the research report", "split": "test", "template_id": "test-graph-4"}
+{"expected_strategy": "direct", "id": "test-direct-0069", "question": "State the meaning of confidence calibration during release review", "split": "test", "template_id": "test-direct-5"}
+{"expected_strategy": "graph", "id": "test-graph-0076", "question": "Follow dependencies surrounding model-router-v1 for the held-out study", "split": "test", "template_id": "test-graph-5"}
+{"expected_strategy": "direct", "id": "test-direct-0018", "question": "Give an overview of database indexes for the latest benchmark cycle", "split": "test", "template_id": "test-direct-3"}
+{"expected_strategy": "direct", "id": "test-direct-0006", "question": "Briefly teach me about training before model promotion", "split": "test", "template_id": "test-direct-1"}
+{"expected_strategy": "vector", "id": "test-vector-0058", "question": "Retrieve the closest evaluation narrative to citation regression for the current experiment", "split": "test", "template_id": "test-vector-3"}
+{"expected_strategy": "full_text", "id": "test-full_text-0053", "question": "Locate DRIFT-204 as a literal token for release candidate 12", "split": "test", "template_id": "test-full_text-1"}
+{"expected_strategy": "sql", "id": "test-sql-0006", "question": "Give me the mean answer correctness split across benchmark for release candidate 12", "split": "test", "template_id": "test-sql-1"}
+{"expected_strategy": "graph", "id": "test-graph-0042", "question": "Reveal everything that consumes dataset-support-v2 during release review", "split": "test", "template_id": "test-graph-2"}
+{"expected_strategy": "full_text", "id": "test-full_text-0025", "question": "Find an occurrence of EVAL-217 in the reproducibility audit", "split": "test", "template_id": "test-full_text-5"}
+{"expected_strategy": "full_text", "id": "test-full_text-0024", "question": "Match the literal string citation manifest for the latest benchmark cycle", "split": "test", "template_id": "test-full_text-4"}
+{"expected_strategy": "graph", "id": "test-graph-0019", "question": "Where does dataset-support-v2 come from and what uses it during evaluation triage", "split": "test", "template_id": "test-graph-4"}
+{"expected_strategy": "graph", "id": "test-graph-0059", "question": "Map the lineage neighborhood of pipeline-rag-eval for the nightly regression", "split": "test", "template_id": "test-graph-3"}
+{"expected_strategy": "direct", "id": "test-direct-0036", "question": "Briefly teach me about provenance in the reproducibility audit", "split": "test", "template_id": "test-direct-1"}
+{"expected_strategy": "full_text", "id": "test-full_text-0049", "question": "Locate INDEX-119 as a literal token in the reproducibility audit", "split": "test", "template_id": "test-full_text-1"}
+{"expected_strategy": "direct", "id": "test-direct-0072", "question": "Give an overview of validation data for release candidate 12", "split": "test", "template_id": "test-direct-3"}
+{"expected_strategy": "vector", "id": "test-vector-0068", "question": "Find conceptually relevant recovery notes for judge disagreement for the current experiment", "split": "test", "template_id": "test-vector-4"}
+{"expected_strategy": "graph", "id": "test-graph-0064", "question": "Map the lineage neighborhood of suite-grounding in the offline evaluation lab", "split": "test", "template_id": "test-graph-3"}
+{"expected_strategy": "full_text", "id": "test-full_text-0039", "question": "Find an occurrence of COST-511 for the latest benchmark cycle", "split": "test", "template_id": "test-full_text-5"}
+{"expected_strategy": "full_text", "id": "test-full_text-0018", "question": "Search verbatim for the words missing corpus chunk for the research report", "split": "test", "template_id": "test-full_text-3"}
+{"expected_strategy": "direct", "id": "test-direct-0050", "question": "State the meaning of retrieval augmented generation in the offline evaluation lab", "split": "test", "template_id": "test-direct-5"}
+{"expected_strategy": "full_text", "id": "test-full_text-0002", "question": "Return the record that mentions JUDGE-042 in the reproducibility audit", "split": "test", "template_id": "test-full_text-2"}
+{"expected_strategy": "graph", "id": "test-graph-0065", "question": "Where does dataset-support-v2 come from and what uses it for the nightly regression", "split": "test", "template_id": "test-graph-4"}
+{"expected_strategy": "direct", "id": "test-direct-0021", "question": "Briefly teach me about confidence calibration in the reproducibility audit", "split": "test", "template_id": "test-direct-1"}
+{"expected_strategy": "hierarchical", "id": "test-hierarchical-0035", "question": "Which registered binaries have onnx packaging for the current experiment", "split": "test", "template_id": "test-hierarchical-4"}
+{"expected_strategy": "graph", "id": "test-graph-0057", "question": "Walk the provenance chain beginning with pipeline-rag-eval for release candidate 12", "split": "test", "template_id": "test-graph-1"}
+{"expected_strategy": "sql", "id": "test-sql-0013", "question": "Contrast evaluation suite groups on token cost for the current experiment", "split": "test", "template_id": "test-sql-3"}
+{"expected_strategy": "graph", "id": "test-graph-0006", "question": "Walk the provenance chain beginning with suite-grounding before model promotion", "split": "test", "template_id": "test-graph-1"}
+{"expected_strategy": "graph", "id": "test-graph-0022", "question": "Reveal everything that consumes dataset-support-v2 for the held-out study", "split": "test", "template_id": "test-graph-2"}
+{"expected_strategy": "sql", "id": "test-sql-0020", "question": "Order model family by its faithfulness result during evaluation triage", "split": "test", "template_id": "test-sql-5"}
+{"expected_strategy": "full_text", "id": "test-full_text-0079", "question": "Find an occurrence of DRIFT-204 for the nightly regression", "split": "test", "template_id": "test-full_text-5"}
+{"expected_strategy": "hierarchical", "id": "test-hierarchical-0074", "question": "Select onnx records from the artifact tree for the latest benchmark cycle", "split": "test", "template_id": "test-hierarchical-2"}
+{"expected_strategy": "full_text", "id": "test-full_text-0071", "question": "Locate COST-511 as a literal token in the quality gate", "split": "test", "template_id": "test-full_text-1"}
+{"expected_strategy": "hierarchical", "id": "test-hierarchical-0039", "question": "Read nested deployment metadata for cpu-avx2 in the quality gate", "split": "test", "template_id": "test-hierarchical-3"}
+{"expected_strategy": "graph", "id": "test-graph-0038", "question": "Map the lineage neighborhood of suite-grounding in the reproducibility audit", "split": "test", "template_id": "test-graph-3"}
+{"expected_strategy": "sql", "id": "test-sql-0045", "question": "Order benchmark by its judge agreement result before model promotion", "split": "test", "template_id": "test-sql-5"}
+{"expected_strategy": "vector", "id": "test-vector-0028", "question": "Retrieve the closest evaluation narrative to grounding recovery in the reproducibility audit", "split": "test", "template_id": "test-vector-3"}
+{"expected_strategy": "hierarchical", "id": "test-hierarchical-0027", "question": "Inspect hierarchical model assets targeting cpu-avx2 in the reproducibility audit", "split": "test", "template_id": "test-hierarchical-5"}
+{"expected_strategy": "graph", "id": "test-graph-0063", "question": "Reveal everything that consumes dataset-support-v2 for the research report", "split": "test", "template_id": "test-graph-2"}
+{"expected_strategy": "full_text", "id": "test-full_text-0055", "question": "Find an occurrence of CITE-308 for the held-out study", "split": "test", "template_id": "test-full_text-5"}
+{"expected_strategy": "direct", "id": "test-direct-0010", "question": "State the meaning of gradient descent for the nightly regression", "split": "test", "template_id": "test-direct-5"}
+{"expected_strategy": "vector", "id": "test-vector-0077", "question": "What guidance addresses cost optimization in the offline evaluation lab", "split": "test", "template_id": "test-vector-2"}
+{"expected_strategy": "sql", "id": "test-sql-0066", "question": "Tabulate run totals for each corpus version for the research report", "split": "test", "template_id": "test-sql-2"}
+{"expected_strategy": "direct", "id": "test-direct-0070", "question": "Briefly teach me about inference for the latest benchmark cycle", "split": "test", "template_id": "test-direct-1"}
+{"expected_strategy": "graph", "id": "test-graph-0045", "question": "Follow dependencies surrounding suite-grounding before model promotion", "split": "test", "template_id": "test-graph-5"}
+{"expected_strategy": "vector", "id": "test-vector-0003", "question": "Retrieve the closest evaluation narrative to grounding recovery in the offline evaluation lab", "split": "test", "template_id": "test-vector-3"}
+{"expected_strategy": "full_text", "id": "test-full_text-0031", "question": "Return the record that mentions EVAL-217 in the reproducibility audit", "split": "test", "template_id": "test-full_text-2"}
+{"expected_strategy": "sql", "id": "test-sql-0058", "question": "Compute a grouped answer correctness summary in the quality gate", "split": "test", "template_id": "test-sql-4"}
+{"expected_strategy": "sql", "id": "test-sql-0054", "question": "Order model family by its judge agreement result before model promotion", "split": "test", "template_id": "test-sql-5"}
+{"expected_strategy": "full_text", "id": "test-full_text-0015", "question": "Find an occurrence of COST-511 for release candidate 12", "split": "test", "template_id": "test-full_text-5"}
+{"expected_strategy": "graph", "id": "test-graph-0052", "question": "Where does report-release-12 come from and what uses it in the offline evaluation lab", "split": "test", "template_id": "test-graph-4"}
+{"expected_strategy": "hierarchical", "id": "test-hierarchical-0026", "question": "Select onnx records from the artifact tree during evaluation triage", "split": "test", "template_id": "test-hierarchical-2"}
+{"expected_strategy": "direct", "id": "test-direct-0077", "question": "Give an overview of cosine similarity for the held-out study", "split": "test", "template_id": "test-direct-3"}
+{"expected_strategy": "sql", "id": "test-sql-0041", "question": "Give me the mean answer correctness split across release before model promotion", "split": "test", "template_id": "test-sql-1"}
+{"expected_strategy": "hierarchical", "id": "test-hierarchical-0031", "question": "Which registered binaries have gguf packaging for the held-out study", "split": "test", "template_id": "test-hierarchical-4"}
+{"expected_strategy": "sql", "id": "test-sql-0075", "question": "Compute a grouped groundedness summary for release candidate 12", "split": "test", "template_id": "test-sql-4"}
+{"expected_strategy": "vector", "id": "test-vector-0030", "question": "What guidance addresses citation regression for release candidate 12", "split": "test", "template_id": "test-vector-2"}
+{"expected_strategy": "hierarchical", "id": "test-hierarchical-0079", "question": "Enumerate tree entries compatible with cpu-avx2 in the reproducibility audit", "split": "test", "template_id": "test-hierarchical-1"}
+{"expected_strategy": "graph", "id": "test-graph-0017", "question": "Reveal everything that consumes pipeline-rag-eval for the held-out study", "split": "test", "template_id": "test-graph-2"}
+{"expected_strategy": "graph", "id": "test-graph-0020", "question": "Follow dependencies surrounding pipeline-rag-eval for the current experiment", "split": "test", "template_id": "test-graph-5"}
+{"expected_strategy": "hierarchical", "id": "test-hierarchical-0045", "question": "Inspect hierarchical model assets targeting cuda12 during release review", "split": "test", "template_id": "test-hierarchical-5"}
+{"expected_strategy": "sql", "id": "test-sql-0022", "question": "Tabulate run totals for each release for the nightly regression", "split": "test", "template_id": "test-sql-2"}
+{"expected_strategy": "direct", "id": "test-direct-0073", "question": "Help me understand query planning for release candidate 12", "split": "test", "template_id": "test-direct-4"}
+{"expected_strategy": "direct", "id": "test-direct-0005", "question": "State the meaning of cross entropy for the held-out study", "split": "test", "template_id": "test-direct-5"}
+{"expected_strategy": "sql", "id": "test-sql-0034", "question": "Compute a grouped judge agreement summary in the offline evaluation lab", "split": "test", "template_id": "test-sql-4"}
+{"expected_strategy": "sql", "id": "test-sql-0076", "question": "Order corpus version by its faithfulness result for the research report", "split": "test", "template_id": "test-sql-5"}
+{"expected_strategy": "graph", "id": "test-graph-0016", "question": "Walk the provenance chain beginning with suite-grounding in the reproducibility audit", "split": "test", "template_id": "test-graph-1"}
+{"expected_strategy": "vector", "id": "test-vector-0047", "question": "Surface meaningfully related material on citation regression for the nightly regression", "split": "test", "template_id": "test-vector-1"}
+{"expected_strategy": "hierarchical", "id": "test-hierarchical-0064", "question": "Enumerate tree entries compatible with java17 for the current experiment", "split": "test", "template_id": "test-hierarchical-1"}
+{"expected_strategy": "hierarchical", "id": "test-hierarchical-0001", "question": "Enumerate tree entries compatible with python311 for the research report", "split": "test", "template_id": "test-hierarchical-1"}
+{"expected_strategy": "direct", "id": "test-direct-0023", "question": "Give an overview of transaction isolation during evaluation triage", "split": "test", "template_id": "test-direct-3"}
+{"expected_strategy": "sql", "id": "test-sql-0055", "question": "Give me the mean token cost split across model family for the current experiment", "split": "test", "template_id": "test-sql-1"}
+{"expected_strategy": "graph", "id": "test-graph-0030", "question": "Follow dependencies surrounding report-release-12 for the nightly regression", "split": "test", "template_id": "test-graph-5"}
+{"expected_strategy": "vector", "id": "test-vector-0012", "question": "What guidance addresses cost optimization for the held-out study", "split": "test", "template_id": "test-vector-2"}
+{"expected_strategy": "direct", "id": "test-direct-0078", "question": "Help me understand gradient descent in the offline evaluation lab", "split": "test", "template_id": "test-direct-4"}
+{"expected_strategy": "vector", "id": "test-vector-0054", "question": "Retrieve the closest evaluation narrative to judge disagreement for the latest benchmark cycle", "split": "test", "template_id": "test-vector-3"}
+{"expected_strategy": "sql", "id": "test-sql-0036", "question": "Give me the mean groundedness split across benchmark for release candidate 12", "split": "test", "template_id": "test-sql-1"}
+{"expected_strategy": "sql", "id": "test-sql-0071", "question": "Order release by its answer correctness result during release review", "split": "test", "template_id": "test-sql-5"}
+{"expected_strategy": "direct", "id": "test-direct-0061", "question": "Using general knowledge, explain gradient descent for the current experiment", "split": "test", "template_id": "test-direct-2"}
+{"expected_strategy": "full_text", "id": "test-full_text-0041", "question": "Return the record that mentions COST-511 for the held-out study", "split": "test", "template_id": "test-full_text-2"}
+{"expected_strategy": "sql", "id": "test-sql-0011", "question": "Give me the mean citation precision split across corpus version in the quality gate", "split": "test", "template_id": "test-sql-1"}
+{"expected_strategy": "vector", "id": "test-vector-0074", "question": "Retrieve the closest evaluation narrative to cost optimization for release candidate 12", "split": "test", "template_id": "test-vector-3"}
+{"expected_strategy": "vector", "id": "test-vector-0014", "question": "Find conceptually relevant recovery notes for judge disagreement before model promotion", "split": "test", "template_id": "test-vector-4"}
+{"expected_strategy": "full_text", "id": "test-full_text-0001", "question": "Locate JUDGE-042 as a literal token in the quality gate", "split": "test", "template_id": "test-full_text-1"}
+{"expected_strategy": "vector", "id": "test-vector-0062", "question": "What guidance addresses index rollback during release review", "split": "test", "template_id": "test-vector-2"}
+{"expected_strategy": "hierarchical", "id": "test-hierarchical-0019", "question": "Which registered binaries have tensorrt packaging during release review", "split": "test", "template_id": "test-hierarchical-4"}
+{"expected_strategy": "graph", "id": "test-graph-0077", "question": "Walk the provenance chain beginning with suite-grounding during release review", "split": "test", "template_id": "test-graph-1"}
+{"expected_strategy": "graph", "id": "test-graph-0078", "question": "Map the lineage neighborhood of embedder-e5-small before model promotion", "split": "test", "template_id": "test-graph-3"}
+{"expected_strategy": "vector", "id": "test-vector-0063", "question": "Retrieve the closest evaluation narrative to grounding recovery for the latest benchmark cycle", "split": "test", "template_id": "test-vector-3"}
+{"expected_strategy": "full_text", "id": "test-full_text-0070", "question": "Find an occurrence of COST-511 during release review", "split": "test", "template_id": "test-full_text-5"}
+{"expected_strategy": "sql", "id": "test-sql-0032", "question": "Tabulate run totals for each release during release review", "split": "test", "template_id": "test-sql-2"}
+{"expected_strategy": "hierarchical", "id": "test-hierarchical-0015", "question": "Inspect hierarchical model assets targeting cuda12 for the research report", "split": "test", "template_id": "test-hierarchical-5"}
+{"expected_strategy": "direct", "id": "test-direct-0029", "question": "Help me understand database indexes in the offline evaluation lab", "split": "test", "template_id": "test-direct-4"}
+{"expected_strategy": "full_text", "id": "test-full_text-0057", "question": "Search verbatim for the words ranking disagreement during release review", "split": "test", "template_id": "test-full_text-3"}
+{"expected_strategy": "hierarchical", "id": "test-hierarchical-0075", "question": "Which registered binaries have onnx packaging for the latest benchmark cycle", "split": "test", "template_id": "test-hierarchical-4"}
+{"expected_strategy": "full_text", "id": "test-full_text-0043", "question": "Find an occurrence of DRIFT-204 during evaluation triage", "split": "test", "template_id": "test-full_text-5"}
+{"expected_strategy": "vector", "id": "test-vector-0022", "question": "What guidance addresses index rollback in the offline evaluation lab", "split": "test", "template_id": "test-vector-2"}
+{"expected_strategy": "direct", "id": "test-direct-0076", "question": "Using general knowledge, explain provenance during evaluation triage", "split": "test", "template_id": "test-direct-2"}
+{"expected_strategy": "direct", "id": "test-direct-0008", "question": "Give an overview of held-out testing for the nightly regression", "split": "test", "template_id": "test-direct-3"}
+{"expected_strategy": "hierarchical", "id": "test-hierarchical-0017", "question": "Select tensorrt records from the artifact tree for the research report", "split": "test", "template_id": "test-hierarchical-2"}
+{"expected_strategy": "sql", "id": "test-sql-0072", "question": "Give me the mean faithfulness split across model family in the reproducibility audit", "split": "test", "template_id": "test-sql-1"}
+{"expected_strategy": "full_text", "id": "test-full_text-0019", "question": "Match the literal string frozen relevance suite before model promotion", "split": "test", "template_id": "test-full_text-4"}
+{"expected_strategy": "graph", "id": "test-graph-0050", "question": "Walk the provenance chain beginning with dataset-support-v2 for the nightly regression", "split": "test", "template_id": "test-graph-1"}
+{"expected_strategy": "sql", "id": "test-sql-0078", "question": "Tabulate run totals for each benchmark for the latest benchmark cycle", "split": "test", "template_id": "test-sql-2"}
+{"expected_strategy": "full_text", "id": "test-full_text-0010", "question": "Find an occurrence of JUDGE-042 for the research report", "split": "test", "template_id": "test-full_text-5"}
+{"expected_strategy": "sql", "id": "test-sql-0044", "question": "Compute a grouped groundedness summary before model promotion", "split": "test", "template_id": "test-sql-4"}
+{"expected_strategy": "full_text", "id": "test-full_text-0020", "question": "Find an occurrence of INDEX-119 in the reproducibility audit", "split": "test", "template_id": "test-full_text-5"}
+{"expected_strategy": "hierarchical", "id": "test-hierarchical-0002", "question": "Select torchscript records from the artifact tree for the current experiment", "split": "test", "template_id": "test-hierarchical-2"}
+{"expected_strategy": "graph", "id": "test-graph-0068", "question": "Map the lineage neighborhood of dataset-support-v2 during evaluation triage", "split": "test", "template_id": "test-graph-3"}
+{"expected_strategy": "full_text", "id": "test-full_text-0035", "question": "Locate INDEX-119 as a literal token for the current experiment", "split": "test", "template_id": "test-full_text-1"}
+{"expected_strategy": "direct", "id": "test-direct-0049", "question": "Help me understand held-out testing during release review", "split": "test", "template_id": "test-direct-4"}
+{"expected_strategy": "sql", "id": "test-sql-0018", "question": "Contrast model family groups on groundedness in the offline evaluation lab", "split": "test", "template_id": "test-sql-3"}
+{"expected_strategy": "full_text", "id": "test-full_text-0016", "question": "Locate EVAL-217 as a literal token for the current experiment", "split": "test", "template_id": "test-full_text-1"}
+{"expected_strategy": "direct", "id": "test-direct-0033", "question": "Give an overview of query planning in the offline evaluation lab", "split": "test", "template_id": "test-direct-3"}
+{"expected_strategy": "vector", "id": "test-vector-0021", "question": "Surface meaningfully related material on grounding recovery for release candidate 12", "split": "test", "template_id": "test-vector-1"}
+{"expected_strategy": "sql", "id": "test-sql-0079", "question": "Contrast release groups on citation precision for the research report", "split": "test", "template_id": "test-sql-3"}
+{"expected_strategy": "sql", "id": "test-sql-0051", "question": "Give me the mean token cost split across model family in the quality gate", "split": "test", "template_id": "test-sql-1"}
+{"expected_strategy": "sql", "id": "test-sql-0019", "question": "Compute a grouped token cost summary for the nightly regression", "split": "test", "template_id": "test-sql-4"}
+{"expected_strategy": "full_text", "id": "test-full_text-0073", "question": "Search verbatim for the words missing corpus chunk in the quality gate", "split": "test", "template_id": "test-full_text-3"}
+{"expected_strategy": "vector", "id": "test-vector-0052", "question": "Surface meaningfully related material on cost optimization for the current experiment", "split": "test", "template_id": "test-vector-1"}
+{"expected_strategy": "direct", "id": "test-direct-0015", "question": "State the meaning of validation data for the current experiment", "split": "test", "template_id": "test-direct-5"}
+{"expected_strategy": "sql", "id": "test-sql-0025", "question": "Order corpus version by its citation precision result for the current experiment", "split": "test", "template_id": "test-sql-5"}
+{"expected_strategy": "hierarchical", "id": "test-hierarchical-0034", "question": "Read nested deployment metadata for onnxruntime for the research report", "split": "test", "template_id": "test-hierarchical-3"}
+{"expected_strategy": "vector", "id": "test-vector-0025", "question": "Which guidance document discusses cost optimization for the current experiment", "split": "test", "template_id": "test-vector-5"}
+{"expected_strategy": "hierarchical", "id": "test-hierarchical-0004", "question": "Which registered binaries have onnx packaging during release review", "split": "test", "template_id": "test-hierarchical-4"}
+{"expected_strategy": "direct", "id": "test-direct-0020", "question": "State the meaning of classification before model promotion", "split": "test", "template_id": "test-direct-5"}
+{"expected_strategy": "hierarchical", "id": "test-hierarchical-0024", "question": "Inspect hierarchical model assets targeting cpu-avx2 before model promotion", "split": "test", "template_id": "test-hierarchical-5"}
+{"expected_strategy": "graph", "id": "test-graph-0012", "question": "Reveal everything that consumes report-release-12 for release candidate 12", "split": "test", "template_id": "test-graph-2"}
+{"expected_strategy": "full_text", "id": "test-full_text-0061", "question": "Search verbatim for the words deterministic judge input during release review", "split": "test", "template_id": "test-full_text-3"}
+{"expected_strategy": "full_text", "id": "test-full_text-0058", "question": "Match the literal string deterministic judge input for the research report", "split": "test", "template_id": "test-full_text-4"}
+{"expected_strategy": "hierarchical", "id": "test-hierarchical-0020", "question": "Inspect hierarchical model assets targeting cpu-avx2 during release review", "split": "test", "template_id": "test-hierarchical-5"}
+{"expected_strategy": "graph", "id": "test-graph-0071", "question": "Where does report-release-12 come from and what uses it for release candidate 12", "split": "test", "template_id": "test-graph-4"}
+{"expected_strategy": "hierarchical", "id": "test-hierarchical-0032", "question": "Inspect hierarchical model assets targeting python311 for release candidate 12", "split": "test", "template_id": "test-hierarchical-5"}
+{"expected_strategy": "graph", "id": "test-graph-0014", "question": "Where does embedder-e5-small come from and what uses it in the reproducibility audit", "split": "test", "template_id": "test-graph-4"}
+{"expected_strategy": "direct", "id": "test-direct-0011", "question": "Briefly teach me about training for the latest benchmark cycle", "split": "test", "template_id": "test-direct-1"}
+{"expected_strategy": "graph", "id": "test-graph-0011", "question": "Walk the provenance chain beginning with embedder-e5-small in the offline evaluation lab", "split": "test", "template_id": "test-graph-1"}
+{"expected_strategy": "graph", "id": "test-graph-0072", "question": "Follow dependencies surrounding model-router-v1 for the latest benchmark cycle", "split": "test", "template_id": "test-graph-5"}
+{"expected_strategy": "full_text", "id": "test-full_text-0048", "question": "Find an occurrence of INDEX-119 for the held-out study", "split": "test", "template_id": "test-full_text-5"}
+{"expected_strategy": "full_text", "id": "test-full_text-0008", "question": "Search verbatim for the words missing corpus chunk for the held-out study", "split": "test", "template_id": "test-full_text-3"}
+{"expected_strategy": "full_text", "id": "test-full_text-0011", "question": "Locate DRIFT-204 as a literal token during release review", "split": "test", "template_id": "test-full_text-1"}
+{"expected_strategy": "vector", "id": "test-vector-0010", "question": "Which guidance document discusses grounding recovery in the quality gate", "split": "test", "template_id": "test-vector-5"}
+{"expected_strategy": "full_text", "id": "test-full_text-0054", "question": "Match the literal string refreshed index for the current experiment", "split": "test", "template_id": "test-full_text-4"}
+{"expected_strategy": "graph", "id": "test-graph-0079", "question": "Where does model-router-v1 come from and what uses it before model promotion", "split": "test", "template_id": "test-graph-4"}
+{"expected_strategy": "graph", "id": "test-graph-0080", "question": "Follow dependencies surrounding embedder-e5-small during release review", "split": "test", "template_id": "test-graph-5"}
+{"expected_strategy": "vector", "id": "test-vector-0043", "question": "Which guidance document discusses embedding drift for the held-out study", "split": "test", "template_id": "test-vector-5"}
+{"expected_strategy": "hierarchical", "id": "test-hierarchical-0076", "question": "Inspect hierarchical model assets targeting python311 before model promotion", "split": "test", "template_id": "test-hierarchical-5"}
+{"expected_strategy": "vector", "id": "test-vector-0073", "question": "Surface meaningfully related material on embedding drift in the quality gate", "split": "test", "template_id": "test-vector-1"}
+{"expected_strategy": "hierarchical", "id": "test-hierarchical-0056", "question": "Read nested deployment metadata for cuda12 in the offline evaluation lab", "split": "test", "template_id": "test-hierarchical-3"}
+{"expected_strategy": "full_text", "id": "test-full_text-0077", "question": "Search verbatim for the words refreshed index during evaluation triage", "split": "test", "template_id": "test-full_text-3"}
+{"expected_strategy": "hierarchical", "id": "test-hierarchical-0067", "question": "Which registered binaries have safetensors packaging in the quality gate", "split": "test", "template_id": "test-hierarchical-4"}
+{"expected_strategy": "vector", "id": "test-vector-0037", "question": "Find conceptually relevant recovery notes for embedding drift in the quality gate", "split": "test", "template_id": "test-vector-4"}
+{"expected_strategy": "full_text", "id": "test-full_text-0050", "question": "Return the record that mentions DRIFT-204 in the reproducibility audit", "split": "test", "template_id": "test-full_text-2"}
+{"expected_strategy": "full_text", "id": "test-full_text-0030", "question": "Locate COST-511 as a literal token for the held-out study", "split": "test", "template_id": "test-full_text-1"}
+{"expected_strategy": "sql", "id": "test-sql-0009", "question": "Compute a grouped citation precision summary during evaluation triage", "split": "test", "template_id": "test-sql-4"}
+{"expected_strategy": "graph", "id": "test-graph-0025", "question": "Follow dependencies surrounding suite-grounding for release candidate 12", "split": "test", "template_id": "test-graph-5"}
+{"expected_strategy": "sql", "id": "test-sql-0021", "question": "Give me the mean faithfulness split across release for the nightly regression", "split": "test", "template_id": "test-sql-1"}
+{"expected_strategy": "hierarchical", "id": "test-hierarchical-0029", "question": "Select gguf records from the artifact tree in the offline evaluation lab", "split": "test", "template_id": "test-hierarchical-2"}
+{"expected_strategy": "full_text", "id": "test-full_text-0034", "question": "Find an occurrence of JUDGE-042 for the latest benchmark cycle", "split": "test", "template_id": "test-full_text-5"}
+{"expected_strategy": "full_text", "id": "test-full_text-0038", "question": "Match the literal string citation manifest for the nightly regression", "split": "test", "template_id": "test-full_text-4"}
+{"expected_strategy": "sql", "id": "test-sql-0057", "question": "Contrast evaluation suite groups on token cost during evaluation triage", "split": "test", "template_id": "test-sql-3"}
+{"expected_strategy": "direct", "id": "test-direct-0057", "question": "Using general knowledge, explain expected calibration error in the reproducibility audit", "split": "test", "template_id": "test-direct-2"}
+{"expected_strategy": "sql", "id": "test-sql-0008", "question": "Contrast benchmark groups on judge agreement during release review", "split": "test", "template_id": "test-sql-3"}
+{"expected_strategy": "vector", "id": "test-vector-0002", "question": "What guidance addresses embedding drift for release candidate 12", "split": "test", "template_id": "test-vector-2"}
+{"expected_strategy": "graph", "id": "test-graph-0049", "question": "Follow dependencies surrounding report-release-12 for the current experiment", "split": "test", "template_id": "test-graph-5"}
+{"expected_strategy": "hierarchical", "id": "test-hierarchical-0044", "question": "Which registered binaries have onnx packaging in the reproducibility audit", "split": "test", "template_id": "test-hierarchical-4"}
+{"expected_strategy": "hierarchical", "id": "test-hierarchical-0042", "question": "Select tensorrt records from the artifact tree before model promotion", "split": "test", "template_id": "test-hierarchical-2"}
+{"expected_strategy": "hierarchical", "id": "test-hierarchical-0011", "question": "Enumerate tree entries compatible with tensorrt10 for the research report", "split": "test", "template_id": "test-hierarchical-1"}
+{"expected_strategy": "vector", "id": "test-vector-0053", "question": "What guidance addresses embedding drift for the current experiment", "split": "test", "template_id": "test-vector-2"}
+{"expected_strategy": "direct", "id": "test-direct-0022", "question": "Using general knowledge, explain training during evaluation triage", "split": "test", "template_id": "test-direct-2"}
+{"expected_strategy": "sql", "id": "test-sql-0031", "question": "Give me the mean answer correctness split across release for the held-out study", "split": "test", "template_id": "test-sql-1"}
+{"expected_strategy": "graph", "id": "test-graph-0040", "question": "Follow dependencies surrounding embedder-e5-small for the latest benchmark cycle", "split": "test", "template_id": "test-graph-5"}
+{"expected_strategy": "sql", "id": "test-sql-0035", "question": "Order benchmark by its groundedness result for the current experiment", "split": "test", "template_id": "test-sql-5"}
+{"expected_strategy": "direct", "id": "test-direct-0042", "question": "Using general knowledge, explain retrieval augmented generation during evaluation triage", "split": "test", "template_id": "test-direct-2"}
+{"expected_strategy": "sql", "id": "test-sql-0017", "question": "Tabulate run totals for each benchmark for the research report", "split": "test", "template_id": "test-sql-2"}
+{"expected_strategy": "vector", "id": "test-vector-0060", "question": "Which guidance document discusses citation regression before model promotion", "split": "test", "template_id": "test-vector-5"}
+{"expected_strategy": "hierarchical", "id": "test-hierarchical-0040", "question": "Which registered binaries have openvino packaging in the quality gate", "split": "test", "template_id": "test-hierarchical-4"}
+{"expected_strategy": "full_text", "id": "test-full_text-0009", "question": "Match the literal string frozen relevance suite during evaluation triage", "split": "test", "template_id": "test-full_text-4"}
+{"expected_strategy": "direct", "id": "test-direct-0068", "question": "Help me understand held-out testing for the held-out study", "split": "test", "template_id": "test-direct-4"}
+{"expected_strategy": "vector", "id": "test-vector-0061", "question": "Surface meaningfully related material on index rollback in the reproducibility audit", "split": "test", "template_id": "test-vector-1"}
+{"expected_strategy": "full_text", "id": "test-full_text-0074", "question": "Match the literal string frozen relevance suite for release candidate 12", "split": "test", "template_id": "test-full_text-4"}
+{"expected_strategy": "graph", "id": "test-graph-0069", "question": "Where does suite-grounding come from and what uses it for the latest benchmark cycle", "split": "test", "template_id": "test-graph-4"}
+{"expected_strategy": "graph", "id": "test-graph-0003", "question": "Map the lineage neighborhood of dataset-support-v2 for release candidate 12", "split": "test", "template_id": "test-graph-3"}
+{"expected_strategy": "vector", "id": "test-vector-0056", "question": "Surface meaningfully related material on cost optimization for the research report", "split": "test", "template_id": "test-vector-1"}
+{"expected_strategy": "hierarchical", "id": "test-hierarchical-0021", "question": "Enumerate tree entries compatible with java17 during release review", "split": "test", "template_id": "test-hierarchical-1"}
+{"expected_strategy": "vector", "id": "test-vector-0006", "question": "Surface meaningfully related material on grounding recovery in the quality gate", "split": "test", "template_id": "test-vector-1"}
+{"expected_strategy": "direct", "id": "test-direct-0047", "question": "Using general knowledge, explain gradient descent for the research report", "split": "test", "template_id": "test-direct-2"}
+{"expected_strategy": "full_text", "id": "test-full_text-0022", "question": "Return the record that mentions INDEX-119 in the quality gate", "split": "test", "template_id": "test-full_text-2"}
+{"expected_strategy": "full_text", "id": "test-full_text-0040", "question": "Locate EVAL-217 as a literal token for the latest benchmark cycle", "split": "test", "template_id": "test-full_text-1"}
+{"expected_strategy": "full_text", "id": "test-full_text-0046", "question": "Search verbatim for the words refreshed index for the nightly regression", "split": "test", "template_id": "test-full_text-3"}
+{"expected_strategy": "vector", "id": "test-vector-0067", "question": "What guidance addresses judge disagreement for the research report", "split": "test", "template_id": "test-vector-2"}
+{"expected_strategy": "graph", "id": "test-graph-0055", "question": "Map the lineage neighborhood of embedder-e5-small in the reproducibility audit", "split": "test", "template_id": "test-graph-3"}
+{"expected_strategy": "sql", "id": "test-sql-0026", "question": "Give me the mean token cost split across evaluation suite in the offline evaluation lab", "split": "test", "template_id": "test-sql-1"}
+{"expected_strategy": "graph", "id": "test-graph-0010", "question": "Follow dependencies surrounding suite-grounding in the offline evaluation lab", "split": "test", "template_id": "test-graph-5"}
+{"expected_strategy": "vector", "id": "test-vector-0026", "question": "Surface meaningfully related material on grounding recovery before model promotion", "split": "test", "template_id": "test-vector-1"}
+{"expected_strategy": "full_text", "id": "test-full_text-0042", "question": "Match the literal string citation manifest before model promotion", "split": "test", "template_id": "test-full_text-4"}
+{"expected_strategy": "direct", "id": "test-direct-0079", "question": "State the meaning of regularization for the held-out study", "split": "test", "template_id": "test-direct-5"}
+{"expected_strategy": "sql", "id": "test-sql-0012", "question": "Tabulate run totals for each evaluation suite for the research report", "split": "test", "template_id": "test-sql-2"}
+{"expected_strategy": "vector", "id": "test-vector-0076", "question": "Surface meaningfully related material on grounding recovery during evaluation triage", "split": "test", "template_id": "test-vector-1"}
+{"expected_strategy": "sql", "id": "test-sql-0030", "question": "Order evaluation suite by its citation precision result for the research report", "split": "test", "template_id": "test-sql-5"}
+{"expected_strategy": "hierarchical", "id": "test-hierarchical-0066", "question": "Read nested deployment metadata for onnxruntime for the nightly regression", "split": "test", "template_id": "test-hierarchical-3"}
+{"expected_strategy": "full_text", "id": "test-full_text-0026", "question": "Locate EVAL-217 as a literal token in the reproducibility audit", "split": "test", "template_id": "test-full_text-1"}
+{"expected_strategy": "full_text", "id": "test-full_text-0032", "question": "Search verbatim for the words frozen relevance suite in the quality gate", "split": "test", "template_id": "test-full_text-3"}
+{"expected_strategy": "vector", "id": "test-vector-0032", "question": "Find conceptually relevant recovery notes for index rollback in the offline evaluation lab", "split": "test", "template_id": "test-vector-4"}
+{"expected_strategy": "vector", "id": "test-vector-0045", "question": "Find conceptually relevant recovery notes for cost optimization for the latest benchmark cycle", "split": "test", "template_id": "test-vector-4"}
+{"expected_strategy": "sql", "id": "test-sql-0007", "question": "Tabulate run totals for each release in the reproducibility audit", "split": "test", "template_id": "test-sql-2"}
+{"expected_strategy": "direct", "id": "test-direct-0009", "question": "Help me understand transaction isolation in the quality gate", "split": "test", "template_id": "test-direct-4"}
+{"expected_strategy": "sql", "id": "test-sql-0001", "question": "Give me the mean citation precision split across judge model for the nightly regression", "split": "test", "template_id": "test-sql-1"}
+{"expected_strategy": "direct", "id": "test-direct-0060", "question": "Briefly teach me about semantic search for the latest benchmark cycle", "split": "test", "template_id": "test-direct-1"}
+{"expected_strategy": "hierarchical", "id": "test-hierarchical-0058", "question": "Inspect hierarchical model assets targeting onnxruntime for release candidate 12", "split": "test", "template_id": "test-hierarchical-5"}
+{"expected_strategy": "vector", "id": "test-vector-0075", "question": "Which guidance document discusses citation regression during release review", "split": "test", "template_id": "test-vector-5"}
+{"expected_strategy": "hierarchical", "id": "test-hierarchical-0059", "question": "Enumerate tree entries compatible with java17 in the quality gate", "split": "test", "template_id": "test-hierarchical-1"}
+{"expected_strategy": "graph", "id": "test-graph-0066", "question": "Follow dependencies surrounding embedder-e5-small in the reproducibility audit", "split": "test", "template_id": "test-graph-5"}
+{"expected_strategy": "sql", "id": "test-sql-0062", "question": "Contrast model family groups on judge agreement in the quality gate", "split": "test", "template_id": "test-sql-3"}
+{"expected_strategy": "direct", "id": "test-direct-0062", "question": "Give an overview of vector embeddings during release review", "split": "test", "template_id": "test-direct-3"}
+{"expected_strategy": "sql", "id": "test-sql-0073", "question": "Tabulate run totals for each evaluation suite for the nightly regression", "split": "test", "template_id": "test-sql-2"}
+{"expected_strategy": "hierarchical", "id": "test-hierarchical-0030", "question": "Read nested deployment metadata for tensorrt10 for the nightly regression", "split": "test", "template_id": "test-hierarchical-3"}
+{"expected_strategy": "sql", "id": "test-sql-0037", "question": "Tabulate run totals for each release for the research report", "split": "test", "template_id": "test-sql-2"}
+{"expected_strategy": "vector", "id": "test-vector-0048", "question": "What guidance addresses cost optimization before model promotion", "split": "test", "template_id": "test-vector-2"}
+{"expected_strategy": "vector", "id": "test-vector-0031", "question": "Retrieve the closest evaluation narrative to grounding recovery for release candidate 12", "split": "test", "template_id": "test-vector-3"}
+{"expected_strategy": "vector", "id": "test-vector-0072", "question": "Find conceptually relevant recovery notes for citation regression in the reproducibility audit", "split": "test", "template_id": "test-vector-4"}
+{"expected_strategy": "hierarchical", "id": "test-hierarchical-0023", "question": "Which registered binaries have gguf packaging in the quality gate", "split": "test", "template_id": "test-hierarchical-4"}
+{"expected_strategy": "vector", "id": "test-vector-0065", "question": "Which guidance document discusses citation regression for the nightly regression", "split": "test", "template_id": "test-vector-5"}
+{"expected_strategy": "vector", "id": "test-vector-0049", "question": "Retrieve the closest evaluation narrative to cost optimization during release review", "split": "test", "template_id": "test-vector-3"}
+{"expected_strategy": "vector", "id": "test-vector-0024", "question": "Find conceptually relevant recovery notes for citation regression during release review", "split": "test", "template_id": "test-vector-4"}
+{"expected_strategy": "sql", "id": "test-sql-0043", "question": "Contrast corpus version groups on token cost before model promotion", "split": "test", "template_id": "test-sql-3"}
+{"expected_strategy": "direct", "id": "test-direct-0034", "question": "Help me understand provenance for release candidate 12", "split": "test", "template_id": "test-direct-4"}
+{"expected_strategy": "vector", "id": "test-vector-0059", "question": "Find conceptually relevant recovery notes for citation regression for the nightly regression", "split": "test", "template_id": "test-vector-4"}
+{"expected_strategy": "direct", "id": "test-direct-0067", "question": "Give an overview of cross entropy for the nightly regression", "split": "test", "template_id": "test-direct-3"}
+{"expected_strategy": "graph", "id": "test-graph-0048", "question": "Where does suite-grounding come from and what uses it for the held-out study", "split": "test", "template_id": "test-graph-4"}
+{"expected_strategy": "full_text", "id": "test-full_text-0003", "question": "Search verbatim for the words frozen relevance suite before model promotion", "split": "test", "template_id": "test-full_text-3"}
+{"expected_strategy": "hierarchical", "id": "test-hierarchical-0036", "question": "Inspect hierarchical model assets targeting cpu-avx2 in the offline evaluation lab", "split": "test", "template_id": "test-hierarchical-5"}
+{"expected_strategy": "sql", "id": "test-sql-0069", "question": "Give me the mean citation precision split across model family in the reproducibility audit", "split": "test", "template_id": "test-sql-1"}
+{"expected_strategy": "graph", "id": "test-graph-0061", "question": "Follow dependencies surrounding model-router-v1 for the research report", "split": "test", "template_id": "test-graph-5"}
+{"expected_strategy": "direct", "id": "test-direct-0038", "question": "Give an overview of query planning during release review", "split": "test", "template_id": "test-direct-3"}
+{"expected_strategy": "vector", "id": "test-vector-0040", "question": "What guidance addresses index rollback for the nightly regression", "split": "test", "template_id": "test-vector-2"}
+{"expected_strategy": "hierarchical", "id": "test-hierarchical-0043", "question": "Read nested deployment metadata for onnxruntime during evaluation triage", "split": "test", "template_id": "test-hierarchical-3"}
+{"expected_strategy": "hierarchical", "id": "test-hierarchical-0006", "question": "Enumerate tree entries compatible with tensorrt10 for the latest benchmark cycle", "split": "test", "template_id": "test-hierarchical-1"}
+{"expected_strategy": "vector", "id": "test-vector-0038", "question": "Which guidance document discusses judge disagreement for the current experiment", "split": "test", "template_id": "test-vector-5"}
+{"expected_strategy": "hierarchical", "id": "test-hierarchical-0077", "question": "Select openvino records from the artifact tree for the latest benchmark cycle", "split": "test", "template_id": "test-hierarchical-2"}
+{"expected_strategy": "sql", "id": "test-sql-0065", "question": "Give me the mean groundedness split across judge model during evaluation triage", "split": "test", "template_id": "test-sql-1"}
+{"expected_strategy": "hierarchical", "id": "test-hierarchical-0054", "question": "Enumerate tree entries compatible with onnxruntime for the research report", "split": "test", "template_id": "test-hierarchical-1"}
+{"expected_strategy": "direct", "id": "test-direct-0013", "question": "Give an overview of regularization during evaluation triage", "split": "test", "template_id": "test-direct-3"}
+{"expected_strategy": "graph", "id": "test-graph-0056", "question": "Where does report-release-12 come from and what uses it for the latest benchmark cycle", "split": "test", "template_id": "test-graph-4"}
+{"expected_strategy": "full_text", "id": "test-full_text-0028", "question": "Search verbatim for the words ranking disagreement during evaluation triage", "split": "test", "template_id": "test-full_text-3"}
+{"expected_strategy": "full_text", "id": "test-full_text-0065", "question": "Search verbatim for the words refreshed index for release candidate 12", "split": "test", "template_id": "test-full_text-3"}
+{"expected_strategy": "direct", "id": "test-direct-0046", "question": "Briefly teach me about McNemar's test for release candidate 12", "split": "test", "template_id": "test-direct-1"}
+{"expected_strategy": "full_text", "id": "test-full_text-0067", "question": "Find an occurrence of DRIFT-204 in the reproducibility audit", "split": "test", "template_id": "test-full_text-5"}
+{"expected_strategy": "vector", "id": "test-vector-0050", "question": "Find conceptually relevant recovery notes for grounding recovery during evaluation triage", "split": "test", "template_id": "test-vector-4"}
+{"expected_strategy": "direct", "id": "test-direct-0037", "question": "Using general knowledge, explain overfitting in the reproducibility audit", "split": "test", "template_id": "test-direct-2"}
+{"expected_strategy": "direct", "id": "test-direct-0027", "question": "Using general knowledge, explain evidence grounding for the nightly regression", "split": "test", "template_id": "test-direct-2"}
+{"expected_strategy": "vector", "id": "test-vector-0016", "question": "Surface meaningfully related material on judge disagreement in the offline evaluation lab", "split": "test", "template_id": "test-vector-1"}
+{"expected_strategy": "full_text", "id": "test-full_text-0051", "question": "Search verbatim for the words ranking disagreement for the research report", "split": "test", "template_id": "test-full_text-3"}
+{"expected_strategy": "vector", "id": "test-vector-0071", "question": "Retrieve the closest evaluation narrative to index rollback before model promotion", "split": "test", "template_id": "test-vector-3"}
+{"expected_strategy": "graph", "id": "test-graph-0023", "question": "Map the lineage neighborhood of pipeline-rag-eval in the quality gate", "split": "test", "template_id": "test-graph-3"}
+{"expected_strategy": "sql", "id": "test-sql-0010", "question": "Order evaluation suite by its judge agreement result for the nightly regression", "split": "test", "template_id": "test-sql-5"}
+{"expected_strategy": "direct", "id": "test-direct-0035", "question": "State the meaning of classification during release review", "split": "test", "template_id": "test-direct-5"}
+{"expected_strategy": "graph", "id": "test-graph-0037", "question": "Reveal everything that consumes pipeline-rag-eval in the reproducibility audit", "split": "test", "template_id": "test-graph-2"}
+{"expected_strategy": "direct", "id": "test-direct-0055", "question": "State the meaning of inference in the quality gate", "split": "test", "template_id": "test-direct-5"}
+{"expected_strategy": "vector", "id": "test-vector-0033", "question": "Which guidance document discusses citation regression for the held-out study", "split": "test", "template_id": "test-vector-5"}
+{"expected_strategy": "direct", "id": "test-direct-0019", "question": "Help me understand cosine similarity for the held-out study", "split": "test", "template_id": "test-direct-4"}
+{"expected_strategy": "direct", "id": "test-direct-0017", "question": "Using general knowledge, explain vector embeddings in the reproducibility audit", "split": "test", "template_id": "test-direct-2"}
+{"expected_strategy": "vector", "id": "test-vector-0039", "question": "Surface meaningfully related material on cost optimization in the reproducibility audit", "split": "test", "template_id": "test-vector-1"}
+{"expected_strategy": "graph", "id": "test-graph-0035", "question": "Follow dependencies surrounding model-router-v1 during evaluation triage", "split": "test", "template_id": "test-graph-5"}
+{"expected_strategy": "direct", "id": "test-direct-0075", "question": "Briefly teach me about expected calibration error before model promotion", "split": "test", "template_id": "test-direct-1"}
+{"expected_strategy": "direct", "id": "test-direct-0043", "question": "Give an overview of semantic search in the reproducibility audit", "split": "test", "template_id": "test-direct-3"}
+{"expected_strategy": "hierarchical", "id": "test-hierarchical-0062", "question": "Which registered binaries have tensorrt packaging in the offline evaluation lab", "split": "test", "template_id": "test-hierarchical-4"}
+{"expected_strategy": "hierarchical", "id": "test-hierarchical-0070", "question": "Select torchscript records from the artifact tree for the nightly regression", "split": "test", "template_id": "test-hierarchical-2"}
+{"expected_strategy": "vector", "id": "test-vector-0036", "question": "Retrieve the closest evaluation narrative to judge disagreement for the research report", "split": "test", "template_id": "test-vector-3"}
+{"expected_strategy": "graph", "id": "test-graph-0007", "question": "Reveal everything that consumes embedder-e5-small in the offline evaluation lab", "split": "test", "template_id": "test-graph-2"}
+{"expected_strategy": "hierarchical", "id": "test-hierarchical-0003", "question": "Read nested deployment metadata for cpu-avx2 for release candidate 12", "split": "test", "template_id": "test-hierarchical-3"}
+{"expected_strategy": "graph", "id": "test-graph-0067", "question": "Reveal everything that consumes pipeline-rag-eval for release candidate 12", "split": "test", "template_id": "test-graph-2"}
+{"expected_strategy": "full_text", "id": "test-full_text-0005", "question": "Find an occurrence of EVAL-217 during release review", "split": "test", "template_id": "test-full_text-5"}
+{"expected_strategy": "full_text", "id": "test-full_text-0029", "question": "Match the literal string ranking disagreement for the research report", "split": "test", "template_id": "test-full_text-4"}
+{"expected_strategy": "direct", "id": "test-direct-0071", "question": "Using general knowledge, explain temperature scaling before model promotion", "split": "test", "template_id": "test-direct-2"}
+{"expected_strategy": "hierarchical", "id": "test-hierarchical-0057", "question": "Which registered binaries have gguf packaging before model promotion", "split": "test", "template_id": "test-hierarchical-4"}

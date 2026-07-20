@@ -20,9 +20,7 @@ class HeuristicPlanner:
     }
 
     def plan(self, question: str, catalog: Catalog) -> QueryPlan:
-        parts = [part.strip() for part in re.split(r"\s+(?:and then|then|and)\s+", question, flags=re.I) if part.strip()]
-        if not parts:
-            raise ValueError("question must not be empty")
+        parts = self.decompose(question)
         steps = tuple(self._route(part, index, catalog) for index, part in enumerate(parts, 1))
         return QueryPlan(question=question, steps=steps, planner=self.name)
 
@@ -34,20 +32,27 @@ class HeuristicPlanner:
         if score == 0:
             strategy = Strategy.DIRECT
         confidence = min(0.95, 0.52 + score * 0.13)
-        fallback = self._fallback(strategy, catalog)
+        fallback = self.fallback(strategy, catalog)
         return PlanStep(
             id=f"step-{index}",
             question=question,
             strategy=strategy,
-            query=self._compile(question, strategy),
+            query=self.compile(question, strategy),
             confidence=confidence,
-            estimated_cost=self._cost(strategy),
+            estimated_cost=self.cost(strategy),
             rationale=f"matched {score} routing signal(s) for {strategy.value}",
             fallback=fallback,
         )
 
     @staticmethod
-    def _compile(question: str, strategy: Strategy) -> str:
+    def decompose(question: str) -> list[str]:
+        parts = [part.strip() for part in re.split(r"\s+(?:and then|then|and)\s+", question, flags=re.I) if part.strip()]
+        if not parts:
+            raise ValueError("question must not be empty")
+        return parts
+
+    @staticmethod
+    def compile(question: str, strategy: Strategy) -> str:
         lowered = question.lower()
         if strategy == Strategy.SQL:
             if "average" in lowered and ("faithfulness" in lowered or "score" in lowered):
@@ -70,11 +75,11 @@ class HeuristicPlanner:
         return question
 
     @staticmethod
-    def _cost(strategy: Strategy) -> float:
+    def cost(strategy: Strategy) -> float:
         return {Strategy.DIRECT: 0.05, Strategy.FULL_TEXT: 0.15, Strategy.SQL: 0.25, Strategy.HIERARCHICAL: 0.3, Strategy.VECTOR: 0.55, Strategy.GRAPH: 0.7}[strategy]
 
     @staticmethod
-    def _fallback(strategy: Strategy, catalog: Catalog) -> Strategy | None:
+    def fallback(strategy: Strategy, catalog: Catalog) -> Strategy | None:
         candidate = {
             Strategy.VECTOR: Strategy.FULL_TEXT,
             Strategy.GRAPH: Strategy.SQL,

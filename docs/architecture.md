@@ -2,7 +2,7 @@
 
 ## Execution path
 
-1. `Planner` decomposes a question and emits typed `PlanStep` objects.
+1. `LearnedRouter` decomposes a question and emits calibrated, typed `PlanStep` objects; heuristic and structured-LLM planners remain comparison options.
 2. `Catalog` confirms that each selected strategy has a registered data source.
 3. `QueryEngine` dispatches each step to a connector.
 4. Connectors return a result and source-specific `Evidence` records.
@@ -47,12 +47,14 @@ This keeps the planner and verifier independent of storage technology. Suggested
 
 External model access is capability-gated by three environment variables. Tests inject a fake provider at the HTTP boundary, so request construction, response parsing, malformed-response handling, structured planning, fallback, and direct answering are validated without committing credentials.
 
-## Research roadmap
+## Router research implementation
 
-The intended thesis experiment is joint routing and verification:
+The v2.0 study trains a dependency-free multinomial classifier over stable hashed word and character features, calibrates its confidence on a separate validation split, and evaluates once on a frozen held-out split. Its selected route is still untrusted and must pass through the same connector enforcement and deterministic verifier as every other planner.
+
+The measured system exposes the components of the intended joint utility:
 
 ```text
 utility = answer_quality - λ1(latency) - λ2(token_cost) - λ3(retrieval_cost)
 ```
 
-Compare the heuristic router, prompted LLM router, supervised router, and cost-aware router. Report route accuracy, end-to-end answer quality, execution success, verification precision/recall, calibration error, latency, token cost, and retrieval cost. Ablate fallback repair and each verifier check.
+The current classifier optimizes route-label cross entropy; the comparison reports route accuracy, calibration, latency, and selected-route cost separately rather than collapsing them into an arbitrary scalar. A future cost-aware model can train directly against this utility and add semantic verification outcomes as supervision. See [research.md](research.md) for the completed protocol and results.
