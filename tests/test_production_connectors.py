@@ -1,4 +1,6 @@
 import sys
+from datetime import UTC, datetime
+from decimal import Decimal
 from types import ModuleType, SimpleNamespace
 
 import pytest
@@ -33,7 +35,7 @@ def test_postgres_connector_uses_read_only_transaction(monkeypatch):
 
         def fetchmany(self, limit):
             assert limit == 100
-            return [{"benchmark": "faq-rag", "count": 2}]
+            return [{"benchmark": "faq-rag", "score": Decimal("0.91"), "evaluated_at": datetime(2026, 7, 18, tzinfo=UTC)}]
 
     psycopg = ModuleType("psycopg")
     psycopg.connect = lambda *args, **kwargs: Connection()
@@ -44,6 +46,8 @@ def test_postgres_connector_uses_read_only_transaction(monkeypatch):
     source = Source("postgres", Strategy.SQL, "postgres", {"dsn": "postgresql://test"})
     rows, evidence = PostgresConnector().execute("SELECT benchmark, COUNT(*) FROM evaluations GROUP BY benchmark", "count", source)
     assert rows[0]["benchmark"] == "faq-rag"
+    assert rows[0]["score"] == 0.91
+    assert rows[0]["evaluated_at"] == "2026-07-18T00:00:00+00:00"
     assert executed[0] == "SET TRANSACTION READ ONLY"
     assert evidence[0].source == "postgres"
 
